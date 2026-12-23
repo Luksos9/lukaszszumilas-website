@@ -1,0 +1,102 @@
+<div class="flight" aria-hidden="true">
+  <svg viewBox="-20 -20 40 40" class="burst">
+    {Array.from({length:12},(_,i)=><path transform={'rotate('+i*30+')'} d="M0 -12v-5"/>)}
+  </svg>
+  <div class="pilot">
+    <svg viewBox="0 0 80 94" fill="none">
+      <defs>
+        <linearGradient id="shell" x1="20%" y1="0%" x2="75%" y2="100%">
+          <stop stop-color="#fff5a2"/><stop offset=".34" stop-color="#ffac46"/><stop offset=".75" stop-color="#ff681b"/><stop offset="1" stop-color="#b3370b"/>
+        </linearGradient>
+        <linearGradient id="visor" x2="0" y2="1">
+          <stop stop-color="#47485c"/><stop offset=".6" stop-color="#131420"/>
+        </linearGradient>
+      </defs>
+      <g class="jets"><path fill="#ff712b" d="M29 65Q26 78 40 93Q54 78 51 65Z"/><path fill="#ffed99" d="M34 67Q34 78 40 84Q46 76 46 67Z"/></g>
+      <path d="M15 46Q2 46 2 65L21 58M65 46Q78 46 78 65L59 58" fill="url(#shell)" stroke="#612419" stroke-width="2"/>
+      <rect x="24" y="58" width="32" height="13" rx="6" fill="#272232" stroke="#ffaf51" stroke-width="2"/>
+      <path d="M40 19V8" stroke="#ff9b38" stroke-width="4"/><circle cx="40" cy="6" r="5" fill="#ffc55e"/>
+      <rect x="9" y="14" width="62" height="51" rx="23" fill="url(#shell)" stroke="#ffbe67" stroke-width="2"/>
+      <rect x="16" y="22" width="48" height="30" rx="14" fill="url(#visor)" stroke="#853a1d" stroke-width="2"/>
+      <path d="M22 31Q25 25 36 26" stroke="#ffffff55" stroke-linecap="round" stroke-width="3"/>
+      <g class="eyes" stroke="#fff4cc" stroke-linecap="round" stroke-width="5"><path d="M31 35v6M49 35v6"/></g>
+      <path d="M36 55l8 7m0-7-8 7" stroke="#4c2419" stroke-width="3"/>
+    </svg>
+  </div>
+</div>
+<script>
+document.addEventListener('astro:page-load',()=>{
+  const ship=document.querySelector<HTMLElement>('.flight');
+  const target=document.querySelector<HTMLElement>('#book .btn-arrow');
+  if(!ship||!target)return;
+  const motion=matchMedia('(prefers-reduced-motion: reduce)');
+  const clamp=(n:number)=>Math.max(0,Math.min(1,n));
+  const smooth=(n:number)=>n*n*(3-2*n);
+  let frame=0,progress=-1,last=0;
+  function draw(now:number){
+    frame=0;
+    if(motion.matches)return;
+    const w=document.documentElement.clientWidth,h=innerHeight;
+    const box=target!.getBoundingClientRect();
+    const x=box.left+box.width/2,y=box.top+box.height/2;
+    const goal=clamp(scrollY/Math.max(1,scrollY+y-h*.69));
+    const dt=Math.min(48,now-last);
+    last=now;
+    progress=progress<0||goal===1&&y<h*.38?goal:progress+(goal-progress)*(1-Math.exp(-dt/75));
+    if(Math.abs(goal-progress)<.0003)progress=goal;
+    const mobile=w<760, p=progress, a=Math.PI*2;
+    const loop=smooth(clamp((p-.27)/.17))*a;
+    const radius=mobile?5:Math.min(68,w*.045);
+    const spin=smooth(clamp((p-.08)/.12))+smooth(clamp((p-.56)/.15))*2;
+    const dock=smooth(clamp((p-.88)/.12));
+    const edge=mobile?14:Math.min(64,w*.03);
+    const px=edge+radius*(1-Math.cos(loop))+radius*.42*Math.sin(p*a*3)**2;
+    const py=h*(.19+.57*p+.045*Math.sin(p*a*4))-radius*Math.sin(loop);
+    const size=mobile ? .5 : 1;
+    const scale=size*(1-dock)+.54*dock;
+    const angle=360*spin+loop*180/Math.PI+18*Math.sin(p*a*4)*(1-dock)+360*dock;
+    ship!.style.transform='translate3d('+(px+(x-px)*dock)+'px,'+(py+(y-py)*dock-95*Math.sin(dock*Math.PI))+'px,0) scale('+scale+')';
+    ship!.style.setProperty('--roll',angle+'deg');
+    ship!.classList.toggle('landed',dock===1);
+    target!.classList.toggle('docked',dock===1);
+    ship!.classList.add('visible');
+    if(progress!==goal)request();
+  }
+  function request(){if(!frame)frame=requestAnimationFrame(draw)}
+  const observer=new ResizeObserver(request);
+  observer.observe(document.body);
+  const controller=new AbortController();
+  const signal=controller.signal;
+  window.addEventListener('scroll',request,{passive:true,signal});
+  window.addEventListener('resize',request,{signal});
+  motion.addEventListener('change',request,{signal});
+  document.addEventListener('astro:before-swap',()=>{
+    controller.abort();
+    observer.disconnect();
+    cancelAnimationFrame(frame);
+  },{once:true});
+  request();
+});
+</script>
+<style>
+.flight{position:fixed;top:0;left:0;width:0;height:0;pointer-events:none;z-index:75;visibility:hidden;will-change:transform}
+.visible{visibility:visible}
+.pilot,.burst{position:absolute;width:58px;left:-29px;top:-34px}
+.pilot{rotate:var(--roll);filter:drop-shadow(0 5px 8px #170c1255)}
+.visible:not(.landed) .pilot svg{animation:hoverjet 2.8s ease-in-out infinite}
+.visible{animation:launch 1.15s cubic-bezier(.18,.75,.19,1) both}
+.eyes,.jets{transform-box:fill-box;transform-origin:center;animation:blink 4s infinite}
+.jets{transform-origin:top;animation:fire .17s ease-in-out infinite alternate}
+.landed .jets{opacity:0}
+.burst{opacity:0;stroke:#ff932d;stroke-linecap:round;top:-29px;stroke-width:1.6px}
+.landed .burst{animation:pop .65s ease-out}
+.landed .pilot{animation:touchdown .46s ease-out}
+:global(#book .btn-arrow.docked){opacity:0}
+@keyframes launch{0%{translate:-80px -180px;rotate:-200deg}65%{translate:35px 20px;rotate:18deg}100%{translate:0 0;rotate:0deg}}
+@keyframes hoverjet{50%{transform:translateY(-5px) rotate(5deg)}}
+@keyframes fire{to{transform:scaleY(.62)}}
+@keyframes blink{0%,43%,47%,100%{transform:scaleY(1)}45%{transform:scaleY(.08)}}
+@keyframes pop{0%{opacity:1;scale:.5}100%{opacity:0;scale:3.3}}
+@keyframes touchdown{0%{scale:1.35 .7}50%{scale:.85 1.18}100%{scale:1}}
+@media(prefers-reduced-motion:reduce),(max-height:360px){.flight{display:none}:global(#book .btn-arrow.docked){opacity:1}}
+</style>
