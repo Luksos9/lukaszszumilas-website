@@ -4,6 +4,7 @@ import Section from '../Section.astro';
 import CtaButton from '../CtaButton.astro';
 import PostCard from '../PostCard.astro';
 import ProjectShowcase from '../ProjectShowcase.astro';
+import Flight from '../Flight.astro';
 import { useTranslations, localizeForNav, defaultLang, type Lang } from '../../i18n/ui';
 import { getCaseStudies } from '../../i18n/data';
 
@@ -34,6 +35,7 @@ const offers = [
 ];
 const stack = ['ServiceNow','CSM','Flow Designer','Now Assist','Build Agent','REST APIs','ITSM','CMDB','MCP'];
 ---
+<Flight/>
 <section class="intro" id="start" data-nav={t('home.rail.start')} data-nav-icon="home">
   <div class="container opening">
     <div class="pitch">
@@ -147,6 +149,7 @@ document.addEventListener('astro:page-load',()=>{
 .identity,small{font:700 .78rem var(--font-mono);text-transform:uppercase;letter-spacing:.065em}
 .identity{gap:.7rem;flex-wrap:wrap}
 .identity span{color:var(--accent-text)}
+.intro h1,.closing h2{word-spacing:.09em;letter-spacing:-.043em}
 .identity i{width:9px;height:9px;background:var(--accent);border-radius:100%;box-shadow:0 0 15px var(--accent)}
 h1{font:730 clamp(3rem,6.6vw,5.9rem)/1 var(--font-display);letter-spacing:-.061em;margin:1.55rem 0 1.3rem}
 h1 span{display:block;animation:ls-up .8s var(--ease-out) both}
