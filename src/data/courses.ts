@@ -34,7 +34,7 @@ export const featuredCourses: Course[] = [
 ];
 
 export const teachingStats = {
-  students: '10,000+',
+  students: '30,000+',
   rating: '4.6',
   courses: '18',
   questions: '4,800+',
