@@ -12,8 +12,8 @@ const t = useTranslations(lang);
 const calendly = site.booking.calendly;
 ---
 
-<PageHeader eyebrow={t('contact.eyebrow')} title={t('contact.title')}>
-  {t('contact.lead')}
+<PageHeader eyebrow={t('contact.eyebrow')} title={lang==='pl'?'Co chcesz zmienić?':'What are you working on?'}>
+  {lang==='pl'?'Wybierz temat i dopisz kilka zdań. Przygotujesz wiadomość do sprawdzenia w swojej poczcie.':'Choose a topic and add a few details. You can review the message in your email app before sending.'}
 </PageHeader>
 
 <Section>
@@ -22,9 +22,40 @@ const calendly = site.booking.calendly;
       <div class="calendly-inline-widget" data-url={calendly} style="min-width:320px;height:680px;"></div>
       <script is:inline async src="https://assets.calendly.com/assets/external/widget.js"></script>
     </div>
-  ) : (
-    <p class="muted booking-note">{t('contact.bookingNote')}</p>
-  )}
+  ) : null}
+  <div class="brief" data-brief>
+    <div class="topics">
+      {[
+        ['team','Team support','Wsparcie zespołu','Which skills do you need, when and for how many hours?','Jakich umiejętności potrzebujesz, od kiedy i na ile godzin?'],
+        ['flow','Workflow or integration','Proces lub integracja','What happens today? Where does the work get stuck?','Jak proces działa dzisiaj? Gdzie pojawia się problem?'],
+        ['lab','Workshop','Warsztat','How many developers, what experience and what time zone?','Ile osób, jakie doświadczenie i w jakiej strefie czasowej?'],
+      ].map(([value,en,pl,tip,tipPl],i)=><button type="button" aria-pressed={i===0} data-topic={value} data-tip={lang==='pl'?tipPl:tip}>{lang==='pl'?pl:en}</button>)}
+    </div>
+    <label for="notes">{lang==='pl'?'Kilka słów o projekcie':'A few details about your project'}</label>
+    <textarea id="notes" rows="4" maxlength="850"></textarea>
+    <div class="brief-actions">
+      <a href={'mailto:'+site.email} data-compose data-analytics="compose_enquiry">{lang==='pl'?'Otwórz w poczcie':'Open email draft'} ↗</a>
+      <small>{lang==='pl'?'Bez danych klientów i haseł.':'Leave out passwords and private client data.'}</small>
+    </div>
+  </div>
+  <script>
+    document.addEventListener('astro:page-load',()=>{
+      const brief=document.querySelector<HTMLElement>('[data-brief]');
+      if(!brief)return;
+      const link=brief.querySelector<HTMLAnchorElement>('[data-compose]')!;
+      const email=link.href.split('?')[0];
+      const field=brief.querySelector('textarea')!;
+      const buttons=[...brief.querySelectorAll<HTMLButtonElement>('[data-topic]')];
+      const choose=(active:HTMLButtonElement)=>{
+        buttons.forEach(b=>b.setAttribute('aria-pressed',String(b===active)));
+        field.placeholder=active.dataset.tip||'';
+        field.oninput=()=>{link.href=email+'?subject='+encodeURIComponent('ServiceNow | '+active.textContent?.trim())+'&body='+encodeURIComponent(field.value)};
+        field.dispatchEvent(new Event('input'));
+      };
+      buttons.forEach(b=>b.onclick=()=>choose(b));
+      choose(buttons.find(b=>b.dataset.topic===new URLSearchParams(location.search).get('topic'))||buttons[0]);
+    });
+  </script>
 
   <div class="contact-grid">
     <a class="contact-card" href={`mailto:${site.email}`}>
@@ -45,6 +76,17 @@ const calendly = site.booking.calendly;
 </Section>
 
 <style>
+  .brief{padding:clamp(18px,3vw,34px);background:var(--card);border:1px solid var(--border-strong);border-radius:24px;margin-bottom:1.75rem}
+  .topics,.brief-actions{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+  .topics button,.brief-actions a{padding:.69rem 1.15rem;border:1px solid var(--border-strong);border-radius:40px;font-size:.95rem;font-weight:600;transition:background .28s}
+  .topics button[aria-pressed=true]{background:var(--accent-soft);color:var(--accent-text);border-color:var(--accent)}
+  .brief label{display:block;font-weight:600;margin:1.35rem 0 .55rem}
+  .brief textarea{width:100%;padding:1rem;background:var(--bg);border:1px solid var(--border-strong);border-radius:14px;resize:vertical;font-size:1rem}
+  .brief textarea::placeholder,.brief small{color:var(--text-muted)}
+  .brief-actions{margin-top:1rem}
+  .brief-actions a{background:var(--accent);color:#171011}
+  .brief-actions a:hover{background:#ffac73}
+  @media(max-width:600px){.topics{gap:7px}.topics button{font-size:.85rem;padding:8px 11px}}
   .booking {
     margin-bottom: 2.5rem;
   }

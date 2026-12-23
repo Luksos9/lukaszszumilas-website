@@ -85,6 +85,10 @@ const reload = (href: string) => lang !== defaultLang && !href.startsWith(`/${la
                 </ul>
               </div>
             )}
+            {s.categories && <a class="lab-invite" href="/build-agent/index.html" data-astro-reload>
+              <strong>Build Agent · 90 min ↗</strong>
+              <span>{lang==='pl'?'Zobacz ćwiczenie z warsztatu po angielsku':'Try the interactive return workflow'}</span>
+            </a>}
             {s.categories && (
               <div class="train-grid">
                 {s.categories.map((c) => (

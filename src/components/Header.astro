@@ -46,6 +46,12 @@ const i18nConfig = {
     <img class="brand-logo brand-logo--light" src="/logo-mark-light.webp" alt="" width="460" height="198" fetchpriority="high" />
   </a>
 
+  <nav class="quick-links" aria-label={lang==='pl'?'Skróty':'Shortcuts'}>
+    <a href={localizeForNav('/services/',lang)}>{lang==='pl'?'Usługi':'Services'}</a>
+    <a href={localizeForNav('/case-studies/',lang)}>{lang==='pl'?'Projekty':'Work'}</a>
+    <a href={localizeForNav('/about/',lang)}>{lang==='pl'?'O mnie':'About'}</a>
+    <a href={localizeForNav('/contact/',lang)} data-analytics="quick_contact">{lang==='pl'?'Kontakt':'Contact'} ↗</a>
+  </nav>
   <div class="topbar-right">
     <div class="lang" data-lang-picker>
       <button
@@ -123,7 +129,7 @@ const i18nConfig = {
   <nav class="rail" data-rail aria-label="Page sections"></nav>
 </div>
 
-<script define:vars={{ i18nConfig }}>
+<script is:inline define:vars={{ i18nConfig }}>
   // Language picker. The chrome is transition:persist'd, so compute hrefs from the
   // live URL on every page-load (like the rail), and bind the toggle only once.
   (() => {

@@ -6,6 +6,7 @@ import '@fontsource-variable/fraunces';
 import interWoff2 from '@fontsource-variable/inter/files/inter-latin-wght-normal.woff2?url';
 import '../styles/tokens.css';
 import '../styles/global.css';
+import '../styles/studio.css';
 import BaseHead from '../components/BaseHead.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
@@ -75,6 +76,18 @@ const t = useTranslations(lang);
   <body>
     <a href="#main" class="skip-link">{t('common.skipToContent')}</a>
     <Header lang={lang} />
+    <div class="reading-progress" aria-hidden="true"></div>
+    <script>
+      if (matchMedia('(hover: hover) and (prefers-reduced-motion: no-preference)').matches) {
+        document.addEventListener('pointermove', e => {
+          const card = (e.target as Element).closest<HTMLElement>('.offer,.pov-card,.pillar,.situation,.uc-card,.post-card-link,.course-card,.contact-card,.persona,.service-card');
+          if (!card) return;
+          const box = card.getBoundingClientRect();
+          card.style.setProperty('--px', e.clientX - box.left + 'px');
+          card.style.setProperty('--py', e.clientY - box.top + 'px');
+        }, {passive:true});
+      }
+    </script>
     <main id="main">
       <slot />
     </main>

@@ -29,6 +29,10 @@ const featuredCourses = getFeaturedCourses(lang);
     <p>{k('p3')}</p>
   </div>
 
+  <a class="lab-invite" href="/build-agent/index.html" data-astro-reload>
+    <strong>ServiceNow Build Agent ↗</strong>
+    <span>{lang==='pl'?'Wypróbuj ćwiczenie z warsztatu po angielsku. Jedno zgłoszenie, dwa zadania. Które zamkniesz?':'Try the workshop exercise. One request, two tasks. Which one should close?'}</span>
+  </a>
   <div class="teaching-stats">
     <StatBadge value={teachingStats.students} label={k('statStudents')} />
     <StatBadge value={`${teachingStats.rating}★`} label={k('statRating')} />

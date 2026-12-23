@@ -40,5 +40,6 @@ export const ghostRedirects = {
   '/servicenow-itom-simply-explained/': '/blog/servicenow-itom-simply-explained/',
   '/rss/': '/rss.xml',
   '/tag/servicenow/': '/tags/servicenow/',
-  '/tag/courses/': '/tags/courses/',
+  '/tag/courses/': '/teaching/',
+  '/tags/courses/': '/teaching/',
 };
