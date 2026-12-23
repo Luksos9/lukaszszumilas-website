@@ -1,0 +1,41 @@
+@font-face{font-family:Outfit;src:url('/build-agent/outfit-latin.woff2') format('woff2');font-weight:100 900;font-display:swap}
+:root{--font-display:Outfit,'Inter Variable',sans-serif;--accent:#ff792f;--accent-text:#b43e09;--accent-contrast:#19110d;--maxw:1180px}
+:root[data-theme=dark]{--bg:#0e0e11;--surface:#16161a;--card:#1b1b20;--text:#fbf9f5;--text-muted:#bebdc5;--text-subtle:#a19fa7;--accent-text:#ff914e;--accent-contrast:#19110d;--accent-soft:#ff71241f;--ring:#ff691e44}
+html{scroll-padding-top:5.7rem}
+.lab-invite{display:grid;gap:.45rem;background:linear-gradient(115deg,var(--accent-soft),var(--card));border:1px solid var(--ring);border-radius:18px;margin:2rem 0;padding:1.55rem;transition:box-shadow .3s}
+.lab-invite strong{color:var(--accent-text);font:650 1.5rem var(--font-display)}
+.lab-invite:hover{box-shadow:0 10px 40px var(--accent-soft)}
+.grid-3{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:1.25rem}
+@media(min-width:801px) and (max-width:1120px){body .pitch .btn.btn--lg{padding:.86rem 1.05rem;font-size:.95rem}}
+@media(max-width:800px){body .pitch .btn.btn--lg{padding:.88rem 1.4rem;font-size:1rem}}
+body .display{font-weight:680;letter-spacing:-.043em}
+body .eyebrow{font-size:.77rem;letter-spacing:.11em}
+body .eyebrow:before{content:'';display:inline-block;width:24px;height:2px;background:currentColor;vertical-align:middle;margin-right:10px;box-shadow:0 0 14px var(--ring)}
+body .quick-links{display:flex;align-items:center;gap:7px;position:fixed;left:50%;translate:-50% 0;top:15px;z-index:81;padding:5px;border:1px solid var(--border-strong);border-radius:40px;background:color-mix(in srgb,var(--bg) 84%,transparent);backdrop-filter:blur(20px);box-shadow:0 5px 32px #0001}
+.quick-links a{font-size:.89rem;font-weight:550;padding:8px 18px;border-radius:26px;white-space:nowrap;transition:background .3s}
+.quick-links a:last-child{background:var(--accent-soft);color:var(--accent-text)}
+.quick-links a:hover{background:var(--accent);color:#161209}
+body .btn.btn--primary:before{background:linear-gradient(112deg,#ffad61,#ff7429)}
+body .btn.btn--primary:after{background:#fff2}
+body .btn.btn--primary{color:#180e0a}
+body .btn.btn--primary:hover{box-shadow:0 8px 36px var(--ring)}
+body main :is(.page-header,.svc-hero){isolation:isolate;position:relative;padding-top:clamp(7.7rem,12vw,11rem);padding-bottom:clamp(3rem,6vw,6rem);overflow:hidden;background:radial-gradient(ellipse at 74% 0%,var(--accent-soft),transparent 65%);border-bottom:1px solid var(--border)}
+body main :is(.page-header,.svc-hero):before{content:'';position:absolute;inset:0;z-index:-2;background:radial-gradient(var(--text-muted) .7px, transparent 1px) center/20px 20px;opacity:.24;mask-image:linear-gradient(90deg,transparent 11%,black 98%)}
+body main :is(.page-header,.svc-hero):after{content:'';z-index:-1;position:absolute;width:clamp(410px,64vw,1080px);aspect-ratio:1;right:-20%;top:-90%;border-radius:50%;background:repeating-radial-gradient(ellipse,transparent 0 15px,var(--accent) 16px,transparent 17px);mask-image:linear-gradient(95deg,transparent 15%,black);opacity:.38;animation:ls-orbit 17s ease-in-out infinite alternate}
+body main .page-header .container{max-width:var(--maxw)}
+body main .page-title{font-size:clamp(2.5rem,5.6vw,5.1rem);max-width:19ch;line-height:1.04;margin-bottom:1.4rem}
+body main :is(.page-title,.svc-hero-title){animation:ls-up .75s var(--ease-out) both}
+body main .page-lead{animation:ls-up .75s .1s var(--ease-out) both}
+body main :is(.offer,.pov-card,.pillar,.situation,.uc-card,.post-card-link,.course-card,.contact-card,.persona,.service-card){position:relative;isolation:isolate;background-image:radial-gradient(400px circle at var(--px,-500px) var(--py,-500px),var(--accent-soft),transparent 83%);transition:border-color .3s,box-shadow .3s,translate .3s,opacity .6s,transform .6s}
+body main :is(.offer,.pov-card,.pillar,.situation,.uc-card,.post-card-link,.course-card,.contact-card,.persona,.service-card):hover{border-color:var(--accent);box-shadow:0 15px 65px #0002}
+body main a:is(.offer,.contact-card,.course-card):hover{translate:0 -4px}
+body main .cta-band{background:radial-gradient(ellipse at bottom,var(--accent-soft),transparent 66%),var(--surface)}
+body .reading-progress{position:fixed;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,#ff6221,#ffb957);z-index:100;pointer-events:none;transform-origin:left;scale:0 1}
+@supports(animation-timeline:scroll()){body .reading-progress{animation:ls-progress linear both;animation-timeline:scroll(root)}}
+@keyframes ls-progress{to{scale:1}}
+@keyframes ls-orbit{from{transform:rotate(-25deg) scaleX(.68)}to{transform:rotate(22deg) scaleX(.94) translateY(9%)}}
+@keyframes ls-up{from{opacity:0;transform:translateY(25px)}to{opacity:1;transform:none}}
+@media(max-width:940px){body .quick-links{display:none}}
+@media(min-width:950px) and (max-width:1310px){body main .container:not(.container-narrow){padding-inline:6vw}}
+@media(max-width:750px){body main :is(.page-header,.svc-hero):after{opacity:.15}}
+@media(prefers-reduced-motion:reduce){body main :is(.page-header,.svc-hero):after,body .reading-progress{animation:none}}

@@ -2,7 +2,7 @@
 // Structural data (anchors, icons) stays in src/data/*; only display text lives here.
 export const en = {
   common: {
-    role: 'Operational Efficiency Advisor',
+    role: 'ServiceNow Consultant & Developer',
     skipToContent: 'Skip to content',
     openMenu: 'Open menu',
     home: 'Home',
@@ -13,15 +13,14 @@ export const en = {
     chooseLanguage: 'Choose language',
   },
   footer: {
-    blurb:
-      'Operational Efficiency Advisor. I help organizations reduce manual work and improve operations with ServiceNow, AI, and process design.',
+    blurb: 'ServiceNow consultant and developer based in Poland. I work on CSM, integrations, Service Portal and Flow Designer, and teach teams to review Build Agent output.',
     rights: 'All rights reserved.',
     builtPre: 'Built with',
     builtPost: ', hosted on GitHub Pages.',
   },
   home: {
     metaDescription:
-      'I help organizations reduce manual work and improve operations using ServiceNow, AI, and process design: identifying bottlenecks, automating repetitive work, and applying AI where it creates measurable business value.',
+      'ServiceNow consultant and developer based in Poland. I work on CSM, integrations, Service Portal and Flow Designer, and teach teams to review Build Agent output.',
     rail: {
       start: 'Start',
       aiReality: 'AI reality',
@@ -34,13 +33,13 @@ export const en = {
       book: 'Book',
     },
     hero: {
-      eyebrow: 'Operational Efficiency Advisor',
-      title1: 'Reduce Manual Work.',
-      title2: 'Improve Productivity.',
-      title3: 'Scale <span class="accent">Operations.</span>',
-      lead: 'I help organizations <span class="mark">get more done with less manual work</span>, using ServiceNow, AI, and process design.',
-      ctaPrimary: 'Book a consultation',
-      ctaSecondary: 'Explore my approach',
+      eyebrow: 'B2B projects · Kraków, Poland · Remote',
+      title1: 'I build and test',
+      title2: 'workflows in',
+      title3: '<span class="accent">ServiceNow.</span>',
+      lead: 'I work with your team from the first process walkthrough to the release. Bring me a backlog, a tricky integration or a workflow that fails in the real world.',
+      ctaPrimary: 'Discuss a project',
+      ctaSecondary: 'Try the workshop ↗',
       cred: 'ServiceNow instructor · 10,000+ students taught',
     },
     contrarian: {
@@ -170,8 +169,8 @@ export const en = {
         'Lukasz Szumilas helps organizations reduce manual work and improve operations with ServiceNow, AI, and process design.',
       eyebrow: 'About',
       title: 'Lukasz Szumilas',
-      lead: 'Operational Efficiency Advisor. I help organizations reduce manual work and improve how they run, using ServiceNow, AI, and process design.',
-      p1: "I'm a self-taught generalist who learned to build, automate, write, and teach by refusing to outsource my own education. ServiceNow is where that curiosity turned into a career.",
+      lead: 'I’m a ServiceNow consultant and developer based in Kraków. I work with teams from the first process walkthrough through testing and release.',
+      p1: 'When someone asks me to automate a process, I ask them to show me the last case that got stuck. That tells me where to start and who needs to test the result.',
       p2: "For 4+ years I've worked on ServiceNow in banking, insurance, and manufacturing: ITSM, Service Portal and Employee Center, workflow automation, and integrations. Demanding environments where a build has to hold up to a security review. That shaped how I think about operations, and about AI.",
       p3Pre: "The thing I'm actually good at is making complicated things simple. It's what made my courses work, with more than 10,000 students on Udemy through ",
       p3Link: 'Lucky X',
@@ -207,10 +206,9 @@ export const en = {
       metaDescription:
         'ServiceNow and AI consulting: AI opportunity assessments, AI & ServiceNow implementations, platform development, and architecture reviews — matched to your situation.',
       heroEyebrow: 'Services',
-      heroTitle: 'How I can help',
-      heroSub:
-        'Consulting for teams that run on ServiceNow and want AI that actually ships — from the first assessment through implementation, development, and review.',
-      heroCta: 'Book a consultation',
+      heroTitle: 'Need a hand with ServiceNow?',
+      heroSub: 'I can join your team part time, own a workflow from start to finish or review a change before release. Start with the issue that has been sitting in your backlog the longest.',
+      heroCta: 'Tell me about the task',
       trust: ['10,000+ students taught', 'Enterprise delivery experience', 'ServiceNow & AI specialist'],
       startEyebrow: 'Start here',
       startTitle: 'Which sounds like you?',

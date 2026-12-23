@@ -2,7 +2,7 @@
 // plus override maps consumed by data.ts (nav/footer/services/problems/case studies).
 export const pl = {
   common: {
-    role: 'Doradca ds. efektywności operacyjnej',
+    role: 'Konsultant i programista ServiceNow',
     skipToContent: 'Przejdź do treści',
     openMenu: 'Otwórz menu',
     home: 'Strona główna',
@@ -13,8 +13,7 @@ export const pl = {
     chooseLanguage: 'Wybierz język',
   },
   footer: {
-    blurb:
-      'Doradca ds. efektywności operacyjnej. Pomagam organizacjom ograniczać pracę ręczną i usprawniać operacje dzięki ServiceNow, AI i projektowaniu procesów.',
+    blurb: 'Pomagam zespołom rozwijać ServiceNow. Realizuję projekty CSM, integracje i automatyzacje w Flow Designer. Prowadzę też warsztaty z Build Agenta.',
     rights: 'Wszelkie prawa zastrzeżone.',
     builtPre: 'Zbudowano w',
     builtPost: ', hostowane na GitHub Pages.',
@@ -172,7 +171,7 @@ export const pl = {
 
   home: {
     metaDescription:
-      'Pomagam organizacjom ograniczać pracę ręczną i usprawniać operacje dzięki ServiceNow, AI i projektowaniu procesów: znajduję wąskie gardła, automatyzuję powtarzalną pracę i stosuję AI tam, gdzie tworzy mierzalną wartość biznesową.',
+      'Pomagam zespołom rozwijać ServiceNow. Realizuję projekty CSM, integracje i automatyzacje w Flow Designer. Prowadzę też warsztaty z Build Agenta.',
     rail: {
       start: 'Start',
       aiReality: 'AI w praktyce',
@@ -185,13 +184,13 @@ export const pl = {
       book: 'Kontakt',
     },
     hero: {
-      eyebrow: 'Doradca ds. efektywności operacyjnej',
-      title1: 'Mniej pracy ręcznej.',
-      title2: 'Większa produktywność.',
-      title3: 'Skaluj <span class="accent">operacje.</span>',
-      lead: 'Pomagam organizacjom <span class="mark">robić więcej przy mniejszej ilości pracy ręcznej</span> — dzięki ServiceNow, AI i projektowaniu procesów.',
-      ctaPrimary: 'Umów konsultację',
-      ctaSecondary: 'Poznaj moje podejście',
+      eyebrow: 'Projekty B2B · Kraków · Zdalnie',
+      title1: 'Twój proces.',
+      title2: 'Moje wdrożenie',
+      title3: 'w <span class="accent">ServiceNow.</span>',
+      lead: 'Masz kolejkę zgłoszeń albo proces do przeniesienia? Ustalam z zespołem, co ma się zmienić, buduję rozwiązanie i sprawdzam je z użytkownikami.',
+      ctaPrimary: 'Omówmy projekt',
+      ctaSecondary: 'Demo warsztatu ↗',
       cred: 'Instruktor ServiceNow · ponad 10 000 przeszkolonych osób',
     },
     contrarian: {
@@ -321,8 +320,8 @@ export const pl = {
         'Lukasz Szumilas pomaga organizacjom ograniczać pracę ręczną i usprawniać operacje dzięki ServiceNow, AI i projektowaniu procesów.',
       eyebrow: 'O mnie',
       title: 'Lukasz Szumilas',
-      lead: 'Doradca ds. efektywności operacyjnej. Pomagam organizacjom ograniczać pracę ręczną i usprawniać sposób działania — dzięki ServiceNow, AI i projektowaniu procesów.',
-      p1: 'Jestem samoukiem-generalistą, który nauczył się budować, automatyzować, pisać i uczyć, nie oddając własnej edukacji w cudze ręce. To na ServiceNow ta ciekawość zamieniła się w karierę.',
+      lead: 'Jestem konsultantem i programistą ServiceNow z Krakowa. Pracuję z zespołami od pierwszej rozmowy o procesie po testy i wdrożenie.',
+      p1: 'Kiedy ktoś mówi mi, że potrzebuje automatyzacji, proszę o pokazanie ostatniej sprawy, która utknęła. Zwykle w kilka minut widać, co warto zmienić i kto musi sprawdzić wynik.',
       p2: 'Od ponad 4 lat pracuję na ServiceNow w bankowości, ubezpieczeniach i produkcji: ITSM, Service Portal i Employee Center, automatyzacja przepływów i integracje. Wymagające środowiska, w których wdrożenie musi przejść przegląd bezpieczeństwa. To ukształtowało moje myślenie o operacjach i o AI.',
       p3Pre: 'To, w czym jestem naprawdę dobry, to upraszczanie rzeczy skomplikowanych. Dzięki temu działają moje kursy — ponad 10 000 kursantów na Udemy przez ',
       p3Link: 'Lucky X',
@@ -358,10 +357,9 @@ export const pl = {
       metaDescription:
         'Konsulting ServiceNow i AI: oceny możliwości AI, wdrożenia AI i ServiceNow, rozwój platformy i przeglądy architektury — dopasowane do Twojej sytuacji.',
       heroEyebrow: 'Usługi',
-      heroTitle: 'Jak mogę pomóc',
-      heroSub:
-        'Konsulting dla zespołów, które działają na ServiceNow i chcą AI, które naprawdę trafia na produkcję — od pierwszej oceny po wdrożenie, rozwój i przegląd.',
-      heroCta: 'Umów konsultację',
+      heroTitle: 'Potrzebujesz wsparcia w ServiceNow?',
+      heroSub: 'Mogę dołączyć do zespołu na część tygodnia, przejąć wdrożenie jednego procesu lub sprawdzić rozwiązanie przed publikacją. Zacznijmy od zadania, które najdłużej czeka na realizację.',
+      heroCta: 'Opisz zadanie',
       trust: ['Ponad 10 000 przeszkolonych osób', 'Doświadczenie w dużych wdrożeniach', 'Specjalista ServiceNow i AI'],
       startEyebrow: 'Zacznij tutaj',
       startTitle: 'Co brzmi jak Ty?',
