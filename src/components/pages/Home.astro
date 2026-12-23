@@ -3,6 +3,7 @@ import { getCollection } from 'astro:content';
 import Section from '../Section.astro';
 import CtaButton from '../CtaButton.astro';
 import PostCard from '../PostCard.astro';
+import ProjectShowcase from '../ProjectShowcase.astro';
 import { useTranslations, localizeForNav, defaultLang, type Lang } from '../../i18n/ui';
 import { getCaseStudies } from '../../i18n/data';
 
@@ -31,17 +32,17 @@ const offers = [
   ['02',tr('Fix a workflow','Usprawnij proces'),tr('Show me one request that keeps bouncing between teams. I’ll map the handoffs, build a fix and test it with the people who use it.','Pokaż mi zgłoszenie, które wraca między zespołami. Sprawdzę, gdzie utknęło, wdrożę zmianę i przetestuję ją z użytkownikami.'),tr('Describe a process','Opisz proces'),url.contact+'?topic=flow','flow'],
   ['03',tr('Train your team','Przeszkol zespół'),tr('In a 90-minute Build Agent lab, your developers catch a subtle bug and leave with four tests they can use in their next review.','W 90 minut znajdziemy błąd w automatyzacji i przećwiczymy cztery testy przydatne przy kolejnym przeglądzie. Warsztat po angielsku.'),tr('View the workshop','Zobacz warsztat'),'/build-agent/index.html','lab']
 ];
-const stack = ['ServiceNow','CSM','Flow Designer','Service Portal','Build Agent','REST APIs','ITSM'];
+const stack = ['ServiceNow','CSM','Flow Designer','Now Assist','Build Agent','REST APIs','ITSM','CMDB','MCP'];
 ---
 <section class="intro" id="start" data-nav={t('home.rail.start')} data-nav-icon="home">
   <div class="container opening">
     <div class="pitch">
       <div class="identity"><i></i>Łukasz Szumilas <span>/</span> Kraków, PL</div>
       <h1><span>{tr('I build','Wdrażam')}</span><span class="lit">ServiceNow</span><span>{tr('workflows.','od A do Z.')}</span></h1>
-      <p>{tr('I help teams clear their backlog, connect systems and catch mistakes in AI-generated flows before release.','Pomagam zespołom domykać zaległe zadania, łączyć systemy i wyłapywać błędy w automatyzacjach tworzonych z AI.')}</p>
+      <p>{tr('I build CSM forms, connect AI agents to ServiceNow and teach developers how to test the results. I’m open to remote B2B projects.','Tworzę formularze CSM, łączę ServiceNow z agentami AI i uczę programistów testować efekty ich pracy. Przyjmuję zdalne projekty B2B.')}</p>
       <div class="cluster">
         <CtaButton href={url.contact} size="lg" analytics="book_hero">{tr('Discuss a project','Omówmy projekt')}</CtaButton>
-        <a class="try" href="#demo"><b aria-hidden="true">▶</b>{tr('Try a live example','Wypróbuj demo')}</a>
+        <a class="try" href="#work"><b aria-hidden="true">↓</b>{tr('See my work','Zobacz projekty')}</a>
       </div>
     </div>
     <div class="portrait" data-portrait>
@@ -52,11 +53,12 @@ const stack = ['ServiceNow','CSM','Flow Designer','Service Portal','Build Agent'
       </svg>
       <img src="/lukasz-cutout.webp" width="900" height="1349" alt="Łukasz Szumilas" fetchpriority="high" />
       <div class="badge code" aria-hidden="true"><span>&lt;/&gt;</span><div>ServiceNow<small>Developer</small></div></div>
-      <a class="badge teach" href={localizeForNav('/teaching/',lang)}><span>✦</span><div>10,000+<small>{tr('Students taught','Kursantów')}</small></div></a>
+      <a class="badge teach" href={localizeForNav('/teaching/',lang)}><span>✦</span><div>{tr('30,000+','30 000+')}<small>{tr('Udemy enrollments','Zapisów na Udemy')}</small></div></a>
     </div>
   </div>
   <div class="track" aria-hidden="true">{[0,1].map(()=><div>{stack.map(s=><span>{s}</span>)}</div>)}</div>
 </section>
+<ProjectShowcase pl={pl} contact={url.contact}/>
 <section class="container pad" id="projects" data-nav={t('home.rail.services')} data-nav-icon="grid">
   <div class="section-head" data-reveal><div><p class="eyebrow">{tr('Working together','Współpraca')}</p><h2>{tr('What needs doing?','Co masz do zrobienia?')}</h2></div><a class="see-all" href={url.services}>{tr('All services','Wszystkie usługi')} ↗</a></div>
   <div class="offers">{offers.map(([n,title,copy,action,href,kind],i)=>
@@ -80,9 +82,11 @@ const stack = ['ServiceNow','CSM','Flow Designer','Service Portal','Build Agent'
     <div class="feedback" aria-live="polite">
       <p>{tr('Only the label task should close.','Tylko zadanie z etykietą powinno się zamknąć.')}</p>
       <p hidden>{tr('The warehouse shows a delivery that never arrived. Both tasks share a request ID. Try the unique label task ID.','Magazyn widzi dostawę, której nie było. Zadania mają wspólny numer zgłoszenia. Użyj identyfikatora zadania z etykietą.')}</p>
-      <p hidden>{tr('Correct. The warehouse task stayed open. Now test a missing task ID and a repeat run.','Dobrze. Zadanie magazynu nadal jest otwarte. Sprawdź jeszcze brak identyfikatora i ponowne uruchomienie.')}</p>
+      <p hidden>{tr('The corrected flow closes only the label task. What happens if the same event arrives twice?','Po poprawce zamyka się tylko zadanie z etykietą. Co się stanie, jeśli zdarzenie przyjdzie dwa razy?')}</p>
+      <p hidden>{tr('The label task is already closed. The flow skips it. The warehouse task stays open.','Zadanie z etykietą jest już zamknięte. Proces je pomija. Zadanie magazynu pozostaje otwarte.')}</p>
+      <p hidden>{tr('No task ID. The flow stops for review before it changes anything. The warehouse is still waiting for the battery.','Brak ID zadania. Proces zatrzymuje się do weryfikacji bez zmian w zadaniach. Magazyn nadal czeka na baterię.')}</p>
     </div>
-    <button data-analytics="flow_demo" data-open={tr('Open','Otwarte')} data-closed={tr('Closed','Zamknięte')}>{[tr('Run the flow','Uruchom proces'),tr('Use the task ID','Użyj ID zadania'),tr('Reset demo','Powtórz demo')].map((label,i)=><span hidden={i!==0}>{label} →</span>)}</button>
+    <button data-analytics="flow_demo" data-open={tr('Open','Otwarte')} data-closed={tr('Closed','Zamknięte')}>{[tr('Run the flow','Uruchom proces'),tr('Retry with the task ID','Spróbuj od nowa z ID zadania'),tr('Repeat the event','Powtórz zdarzenie'),tr('Try without an ID','Sprawdź bez ID'),tr('Reset demo','Powtórz demo')].map((label,i)=><span hidden={i!==0}>{label} →</span>)}</button>
   </div>
  </div>
 </section>
@@ -124,9 +128,10 @@ document.addEventListener('astro:page-load',()=>{
  if(!sim||!button)return;
  let state=0;
  button.onclick=()=>{
-  state=(state+1)%3;
+  state=(state+1)%button.querySelectorAll('span').length;
+  button.dataset.analytics=state?'flow_demo_step_'+state:'flow_demo_reset';
   sim.dataset.state=String(state);
-  sim.querySelectorAll('.task b').forEach((el,i)=>{el.textContent=(state===i+1?button.dataset.closed:button.dataset.open)||'';});
+  sim.querySelectorAll('.task b').forEach((el,i)=>{el.textContent=(Math.min(state,2)===i+1?button.dataset.closed:button.dataset.open)||'';});
   for(const group of [sim.querySelectorAll<HTMLElement>('.feedback p'),button.querySelectorAll('span')])group.forEach((v,i)=>v.hidden=i!==state);
  };
  const portrait=document.querySelector<HTMLElement>('[data-portrait]');
@@ -196,7 +201,8 @@ h2{font:680 clamp(2.35rem,4.35vw,4.1rem)/1.07 var(--font-display);letter-spacing
 .task small{color:var(--text-muted)}
 .task b{margin-left:auto;font-size:.8rem;background:var(--surface);padding:6px 11px;border-radius:30px}
 .simulation[data-state="1"] .task:nth-child(2) b{background:#802d1f;color:#ffede4}
-.simulation[data-state="2"] .task:nth-child(3) b{background:#055635;color:white}
+.simulation:is([data-state="2"],[data-state="3"],[data-state="4"]) .task:nth-child(3) b{background:#055635;color:white}
+@media(prefers-reduced-motion:no-preference){.feedback p:not([hidden]){animation:ls-up .4s var(--ease-out) both}}
 .feedback{color:var(--text-muted);font-size:.96rem;min-height:6.5em;padding-top:12px}
 .feedback p:not([hidden]),.story[open]>div{animation:ls-up .5s var(--ease-out)}
 .simulation button{font-weight:650;width:100%;padding:14px;color:#190f08;background:linear-gradient(120deg,#ff9954,#ff762f);border-radius:30px}
