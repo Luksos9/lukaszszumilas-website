@@ -2,7 +2,7 @@
 // Structural data (anchors, icons) stays in src/data/*; only display text lives here.
 export const en = {
   common: {
-    role: 'Operational Efficiency Advisor',
+    role: 'ServiceNow Consultant & Developer',
     skipToContent: 'Skip to content',
     openMenu: 'Open menu',
     home: 'Home',
@@ -13,15 +13,14 @@ export const en = {
     chooseLanguage: 'Choose language',
   },
   footer: {
-    blurb:
-      'Operational Efficiency Advisor. I help organizations reduce manual work and improve operations with ServiceNow, AI, and process design.',
+    blurb: 'ServiceNow consultant and developer based in Poland. I work on CSM, integrations, Service Portal and Flow Designer, and teach teams to review Build Agent output.',
     rights: 'All rights reserved.',
     builtPre: 'Built with',
     builtPost: ', hosted on GitHub Pages.',
   },
   home: {
     metaDescription:
-      'I help organizations reduce manual work and improve operations using ServiceNow, AI, and process design: identifying bottlenecks, automating repetitive work, and applying AI where it creates measurable business value.',
+      'ServiceNow consultant and developer based in Poland. I work on CSM, integrations, Service Portal and Flow Designer, and teach teams to review Build Agent output.',
     rail: {
       start: 'Start',
       aiReality: 'AI reality',
@@ -34,13 +33,13 @@ export const en = {
       book: 'Book',
     },
     hero: {
-      eyebrow: 'Operational Efficiency Advisor',
-      title1: 'Reduce Manual Work.',
-      title2: 'Improve Productivity.',
-      title3: 'Scale <span class="accent">Operations.</span>',
-      lead: 'I help organizations <span class="mark">get more done with less manual work</span>, using ServiceNow, AI, and process design.',
-      ctaPrimary: 'Book a consultation',
-      ctaSecondary: 'Explore my approach',
+      eyebrow: 'B2B projects · Kraków, Poland · Remote',
+      title1: 'I build and test',
+      title2: 'workflows in',
+      title3: '<span class="accent">ServiceNow.</span>',
+      lead: 'I work with your team from the first process walkthrough to the release. Bring me a backlog, a tricky integration or a workflow that fails in the real world.',
+      ctaPrimary: 'Discuss a project',
+      ctaSecondary: 'Try the workshop ↗',
       cred: 'ServiceNow instructor · 10,000+ students taught',
     },
     contrarian: {

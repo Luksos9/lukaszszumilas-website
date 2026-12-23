@@ -2,7 +2,7 @@
 // plus override maps consumed by data.ts (nav/footer/services/problems/case studies).
 export const pl = {
   common: {
-    role: 'Doradca ds. efektywności operacyjnej',
+    role: 'Konsultant i programista ServiceNow',
     skipToContent: 'Przejdź do treści',
     openMenu: 'Otwórz menu',
     home: 'Strona główna',
@@ -13,8 +13,7 @@ export const pl = {
     chooseLanguage: 'Wybierz język',
   },
   footer: {
-    blurb:
-      'Doradca ds. efektywności operacyjnej. Pomagam organizacjom ograniczać pracę ręczną i usprawniać operacje dzięki ServiceNow, AI i projektowaniu procesów.',
+    blurb: 'Pomagam zespołom rozwijać ServiceNow. Realizuję projekty CSM, integracje i automatyzacje w Flow Designer. Prowadzę też warsztaty z Build Agenta.',
     rights: 'Wszelkie prawa zastrzeżone.',
     builtPre: 'Zbudowano w',
     builtPost: ', hostowane na GitHub Pages.',
@@ -172,7 +171,7 @@ export const pl = {
 
   home: {
     metaDescription:
-      'Pomagam organizacjom ograniczać pracę ręczną i usprawniać operacje dzięki ServiceNow, AI i projektowaniu procesów: znajduję wąskie gardła, automatyzuję powtarzalną pracę i stosuję AI tam, gdzie tworzy mierzalną wartość biznesową.',
+      'Pomagam zespołom rozwijać ServiceNow. Realizuję projekty CSM, integracje i automatyzacje w Flow Designer. Prowadzę też warsztaty z Build Agenta.',
     rail: {
       start: 'Start',
       aiReality: 'AI w praktyce',
@@ -185,13 +184,13 @@ export const pl = {
       book: 'Kontakt',
     },
     hero: {
-      eyebrow: 'Doradca ds. efektywności operacyjnej',
-      title1: 'Mniej pracy ręcznej.',
-      title2: 'Większa produktywność.',
-      title3: 'Skaluj <span class="accent">operacje.</span>',
-      lead: 'Pomagam organizacjom <span class="mark">robić więcej przy mniejszej ilości pracy ręcznej</span> — dzięki ServiceNow, AI i projektowaniu procesów.',
-      ctaPrimary: 'Umów konsultację',
-      ctaSecondary: 'Poznaj moje podejście',
+      eyebrow: 'Projekty B2B · Kraków · Zdalnie',
+      title1: 'Twój proces.',
+      title2: 'Moje wdrożenie',
+      title3: 'w <span class="accent">ServiceNow.</span>',
+      lead: 'Masz kolejkę zgłoszeń albo proces do przeniesienia? Ustalam z zespołem, co ma się zmienić, buduję rozwiązanie i sprawdzam je z użytkownikami.',
+      ctaPrimary: 'Omówmy projekt',
+      ctaSecondary: 'Demo warsztatu ↗',
       cred: 'Instruktor ServiceNow · ponad 10 000 przeszkolonych osób',
     },
     contrarian: {

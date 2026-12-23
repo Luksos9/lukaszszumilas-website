@@ -52,7 +52,7 @@ const url = {
         <p class="hero-lead lead" data-reveal style="--reveal-delay:440ms" set:html={t('home.hero.lead')} />
         <div class="hero-cta cluster" data-reveal style="--reveal-delay:560ms">
           <CtaButton href={url.contact} size="lg" analytics="book_hero">{t('home.hero.ctaPrimary')}</CtaButton>
-          <CtaButton href={url.services} variant="secondary" size="lg" analytics="explore_approach">{t('home.hero.ctaSecondary')}</CtaButton>
+          <CtaButton href="/build-agent/index.html" variant="secondary" size="lg" analytics="workshop_demo">{t('home.hero.ctaSecondary')}</CtaButton>
         </div>
         <p class="cred" data-reveal style="--reveal-delay:680ms">{t('home.hero.cred')}</p>
       </div>
@@ -65,6 +65,18 @@ const url = {
           </div>
         )}
       </div>
+    </div>
+  </section>
+
+  <section class="work-streams" aria-label={lang === 'pl' ? 'Formy współpracy' : 'Ways to work together'}>
+    <div class="container streams">
+      {[
+        [url.contact, '01 / ServiceNow', lang === 'pl' ? 'Wsparcie zespołu' : 'Join your team', lang === 'pl' ? 'Przejmę część backlogu CSM, Service Portal lub Flow Designer. Najpierw ustalimy zakres i dostępność.' : 'I can take on a slice of your CSM, Service Portal or Flow Designer backlog. We agree on scope and hours up front.'],
+        [url.caseStudies, '02 / Delivery', lang === 'pl' ? 'Jeden proces' : 'Ship one workflow', lang === 'pl' ? 'Wybieramy jeden proces, rozpisujemy wyjątki i testujemy integrację od początku do końca.' : 'We map one process, cover the exceptions and test the integration from end to end. See examples of my work.'],
+        ['/build-agent/index.html', '03 / Build Agent', lang === 'pl' ? 'Warsztat po angielsku' : 'Train your developers', lang === 'pl' ? 'Jedna reklamacja, dwa zadania. Zobacz, jak automatyzacja zamyka niewłaściwe zadanie. Demo po angielsku.' : 'One return, two tasks. Try a short simulation and see how a successful flow can close the wrong task.'],
+      ].map(([href, label, title, copy]) => (
+        <a href={href}><span>{label} ↗</span><h2>{title}</h2><p>{copy}</p></a>
+      ))}
     </div>
   </section>
 
@@ -259,6 +271,18 @@ const url = {
 </Fragment>
 
 <style>
+  .work-streams{background:#101014;color:white;padding:2.5rem 0}
+  .streams{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:1rem}
+  .streams a{display:block;color:white;text-decoration:none;padding:1.55rem;border:1px solid #ffffff25;border-radius:20px;transition:transform .35s, border-color .35s;background:radial-gradient(ellipse at top left,#ff792f11,transparent 70%)}
+  .streams a:hover,.streams a:focus-visible{border-color:#ff8c42;transform:translateY(-5px);background:radial-gradient(ellipse at top left,#ff792f33,transparent 80%)}
+  .streams span{font:600 .85rem monospace;color:#ff9145}
+  .streams h2{color:white;font-size:1.58rem;letter-spacing:-.04em;margin:1.25rem 0 .65rem}
+  .streams p{color:#cccbd0;font-size:1rem;line-height:1.55}
+  .hero-photo:before{content:'';position:absolute;inset:10% 5%;background:conic-gradient(from 25deg,transparent,#ff772f77,transparent,#ffae6555,transparent);border-radius:50%;filter:blur(28px);pointer-events:none}
+  .hero-cutout{position:relative}
+  @media(prefers-reduced-motion:no-preference){.hero-photo:before{animation:roll 14s linear infinite}}
+  @keyframes roll{to{transform:rotate(360deg)}}
+
   /* HERO */
   .hero {
     position: relative;
