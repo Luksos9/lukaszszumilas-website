@@ -1,0 +1,129 @@
+---
+import CtaButton from './CtaButton.astro';
+const { pl, contact } = Astro.props as { pl: boolean; contact: string };
+const t = (en: string, po: string) => pl ? po : en;
+const fields = [
+  { title: t('Cases per month', 'Zgłoszenia miesięcznie'), value: 600, min: 1, max: 1000000, unit: '' },
+  { title: t('Share using AI', 'Udział zgłoszeń z AI'), value: 60, min: 0, max: 100, unit: '%' },
+  { title: t('Time per case today', 'Czas na zgłoszenie dziś'), value: 8, min: 0, max: 1440, unit: 'min' },
+  { title: t('Time per case with AI', 'Czas na zgłoszenie z AI'), value: 5, min: 0, max: 1440, unit: 'min' },
+];
+---
+
+<section id="estimate" aria-labelledby="estimate-heading" data-lang={pl ? 'pl' : 'en'}>
+  <div class="inputs">
+    <div class="line">
+      <span class="eyebrow">{t('Sample scenario','Przykładowy scenariusz')}</span>
+      <button type="button" data-reset>{t('Reset','Przywróć dane')}</button>
+    </div>
+    <h2 id="estimate-heading">{t('Would AI save your team time?', 'Czy AI skróci czas obsługi?')}</h2>
+    <p>{t('Include time spent checking and correcting each draft. Other cases take the same time as today.', 'Wlicz sprawdzenie i poprawki szkicu. Pozostałe zgłoszenia zajmują tyle czasu co dziś.')}</p>
+    <div class="fields">
+      {fields.map(f => (
+        <label>{f.title}
+          <span>
+            <input type="number" inputmode={f.unit==='min'?'decimal':'numeric'} required
+              min={f.min} max={f.max} step={f.unit==='min' ? 0.1 : 1} value={f.value} />
+            {f.unit}
+          </span>
+        </label>
+      ))}
+    </div>
+  </div>
+  <div class="summary">
+    <div class="stats" role="status" aria-atomic="true">
+      <span class="caption">{t('Monthly estimate', 'Szacunek miesięczny')}</span>
+      <strong data-delta></strong>
+      <div class="bars">
+        {[t('Today','Dziś'),t('After the change','Po zmianie')].map(title=>(
+          <div>
+            <div class="line">{title}<b></b></div>
+            <div class="track" aria-hidden="true"><i></i></div>
+          </div>
+        ))}
+      </div>
+    </div>
+    <div class="next">
+      <CtaButton href={contact+'?topic=flow'} analytics="pilot_estimate" spin={false}>{t('Discuss this estimate','Omówmy te liczby')}</CtaButton>
+      <small>{t('Review the numbers in your draft before sending.', 'Przed wysłaniem możesz zmienić liczby w szkicu.')}</small>
+    </div>
+  </div>
+</section>
+<script>
+  document.addEventListener('astro:page-load', () => {
+    const box = document.querySelector<HTMLElement>('#estimate');
+    if (!box) return;
+    const pl = box.dataset.lang === 'pl';
+    const format = new Intl.NumberFormat(pl ? 'pl-PL' : 'en-US', { maximumFractionDigits: 2 });
+    const hours = (minutes: number) => minutes > 0 && minutes < .6
+      ? (pl ? '< 0,01 h' : '< 0.01 h') : format.format(minutes / 60) + ' h';
+    const inputs = [...box.querySelectorAll('input')];
+    const delta = box.querySelector<HTMLElement>('[data-delta]')!;
+    const bars = box.querySelectorAll('i');
+    const totals = box.querySelectorAll('.bars b');
+    const update = () => {
+      const bad = inputs.find(el => !el.validity.valid);
+      box.classList.toggle('invalid', !!bad);
+      if (bad) {
+        const name = bad.closest('label')!.firstChild!.textContent!.trim();
+        delta.textContent = name + ' · ' + bad.min + '–' + bad.max + (bad.step === '1' ? (pl ? ' (liczba całkowita)' : ' (whole numbers)') : (pl ? ' (co 0,1 min)' : ' (0.1 min steps)'));
+        delete box.dataset.draft;
+        return;
+      }
+      const [count, share, now, assisted] = inputs.map(el => el.valueAsNumber);
+      const before = count * now;
+      const saved = count * share / 100 * (now - assisted);
+      const after = count * ((100 - share) * now + share * assisted) / 100;
+      const change = saved > 0 ? (pl ? ' mniej' : ' less') : (pl ? ' więcej' : ' more');
+      delta.textContent = saved === 0 ? (pl ? 'Bez zmian' : 'No change') : hours(Math.abs(saved)) + change;
+      [before, after].forEach((time,i) => {
+        totals[i].textContent = hours(time);
+        bars[i].style.width = 100 * time / (Math.max(before, after) || 1) + '%';
+      });
+      const base = format.format(count), a = format.format(now), b = format.format(assisted);
+      box.dataset.draft = pl
+        ? `Chcę omówić pilotaż AI w ServiceNow.\n\nZałożenia do sprawdzenia\n• ${base} zgłoszeń miesięcznie, w tym ${share}% z AI\n• Obecnie ${a} min na zgłoszenie\n• Z AI ${b} min ze sprawdzeniem i poprawkami\n\nSzacowany czas zespołu w miesiącu zmienia się z ${hours(before)} na ${hours(after)}.`
+        : `I'd like to discuss a ServiceNow AI pilot.\n\nAssumptions to test\n• ${base} cases per month, with AI used on ${share}%\n• Today ${a} min per case\n• With AI ${b} min including review and edits\n\nEstimated monthly team time goes from ${hours(before)} to ${hours(after)}.`;
+    };
+    box.oninput = update;
+    box.querySelector('button')!.onclick = () => {
+      inputs.forEach(input => input.value = input.defaultValue);
+      update();
+    };
+    update();
+  });
+  document.addEventListener('astro:before-swap', event => {
+    const draft = event.sourceElement?.closest<HTMLElement>('#estimate')?.dataset.draft;
+    const field = event.newDocument.querySelector<HTMLTextAreaElement>('[data-brief] textarea');
+    if (draft && field) field.value = draft;
+  });
+</script>
+<style>
+  :global(html:not(.js)) #estimate{display:none}
+  #estimate{display:grid;grid-template-columns:1.15fr 1fr;border:1px solid var(--border-strong);border-radius:24px;overflow:hidden;background:var(--card);margin-top:1.5rem}
+  .inputs,.summary{padding:clamp(20px,3vw,40px);min-width:0}
+  .line{display:flex;align-items:center;justify-content:space-between;gap:.5rem;flex-wrap:wrap}
+  .eyebrow{margin:0}
+  button{font-size:.87rem;font-weight:600;text-decoration:underline;text-underline-offset:4px;padding-block:4px}
+  h2{font:650 var(--step-2)/1.13 var(--font-display);margin:.9rem 0}
+  p{font-size:.96rem;line-height:1.55;color:var(--text-muted)}
+  .fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;margin-top:1.4rem}
+  label{display:flex;flex-direction:column;justify-content:space-between;gap:6px;line-height:1.35;font-size:.86rem;font-weight:600}
+  label span{display:flex;align-items:center;padding-right:.8rem;background:var(--bg);color:var(--text-muted);border:1px solid var(--border-strong);border-radius:11px}
+  label span:focus-within{outline:2px solid var(--accent)}
+  input{width:100%;min-width:0;font:650 1.05rem var(--font-sans);color:var(--text);border:0;outline:0;background:transparent;padding:.8rem .35rem .8rem .8rem}
+  .summary{background:radial-gradient(ellipse at 115% -20%,#663a25,transparent 58%),#1c1b20;color:#fff;display:flex;flex-direction:column;justify-content:space-between;gap:1.75rem}
+  .caption{color:#ffb183;font:500 .8rem var(--font-mono);text-transform:uppercase;letter-spacing:.08em}
+  strong{display:block;font:650 clamp(2rem,4vw,3.8rem)/1.12 var(--font-display);letter-spacing:-.04em;margin-top:.7rem;overflow-wrap:anywhere}
+  .bars{margin-top:1.6rem;display:grid;gap:1.1rem;font-size:.94rem;color:#dddde3;font-variant-numeric:tabular-nums}
+  b{color:#fff}
+  .track{border-radius:1rem;height:10px;background:#ffffff1a;overflow:hidden;margin-top:6px}
+  i{display:block;height:100%;border-radius:inherit;background:#aaa9b6}
+  .bars>div+div i{background:linear-gradient(90deg,#ff7835,#ffb77c)}
+  @media(prefers-reduced-motion:no-preference){i{transition:width .25s ease-out}}
+  small{display:block;margin-top:.8rem;color:#cbcbd2;font-size:.85rem;line-height:1.45}
+  .invalid .bars,.invalid .next{display:none}
+  .invalid strong{font:600 1.2rem/1.5 var(--font-sans);letter-spacing:normal}
+  @media(max-width:820px){#estimate{grid-template-columns:minmax(0,1fr)}}
+  @media(max-width:430px){.fields{gap:12px}.inputs,.summary{padding:17px}label span{padding-right:6px}input{padding-left:7px}.next :global(.btn){font-size:.9rem;padding-inline:.9rem}}
+</style>

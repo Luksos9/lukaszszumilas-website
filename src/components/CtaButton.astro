@@ -123,13 +123,6 @@ const rel = external ? 'noopener noreferrer' : undefined;
       --cta-angle: 360deg;
     }
   }
-  /* lift the whole wrapper (ring + button together) on hover */
-  .cta--spin:hover {
-    transform: translateY(-2px);
-  }
-  .cta--spin:hover > .btn {
-    transform: none;
-  }
   .cta--spin > .btn {
     position: relative;
     z-index: 1;
@@ -167,7 +160,6 @@ const rel = external ? 'noopener noreferrer' : undefined;
       border-radius 0.5s var(--ease), opacity 0.3s var(--ease);
   }
   .btn--primary:hover {
-    transform: translateY(-2px);
     box-shadow: 0 10px 26px rgba(0, 0, 0, 0.4);
   }
   .btn--primary:hover::after {
@@ -203,7 +195,6 @@ const rel = external ? 'noopener noreferrer' : undefined;
       border-radius 0.5s var(--ease), opacity 0.3s var(--ease);
   }
   .btn--secondary:hover {
-    transform: translateY(-2px);
     box-shadow: 0 10px 26px rgba(0, 0, 0, 0.4);
   }
   .btn--secondary:hover::after {

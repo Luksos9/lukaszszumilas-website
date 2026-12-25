@@ -4,6 +4,7 @@ import Section from '../Section.astro';
 import CtaButton from '../CtaButton.astro';
 import Icon from '../Icon.astro';
 import AiOperatingSystem from '../AiOperatingSystem.astro';
+import PilotEstimate from '../PilotEstimate.astro';
 import { useTranslations, localizeForNav, defaultLang, type Lang } from '../../i18n/ui';
 
 interface Props {
@@ -44,8 +45,12 @@ const reload = (href: string) => lang !== defaultLang && !href.startsWith(`/${la
         <p>{lang==='pl'?'Wybierzmy powtarzalne pytanie klientów. Na danych testowych sprawdzimy trzy sytuacje. Co dostanie konsultant, gdy klient wyrazi zgodę na AI, gdy odmówi i gdy zabraknie źródła odpowiedzi?':'Pick a question your team answers every week. With sample data, we’ll check what the agent sees when a customer opts in, opts out or there’s no source for the answer.'}</p>
         <p>{lang==='pl'?'Porównamy czas obsługi i liczbę poprawek z dotychczasowym procesem. Konsultant decyduje, czy wysłać odpowiedź.':'We’ll compare handling time and edits with the current process. The support agent decides what to send.'}</p>
       </div>
-      <CtaButton href={contactHref+'?topic=flow'} analytics="pilot_contact">{lang==='pl'?'Omówmy pilotaż':'Discuss a pilot'}</CtaButton>
+      <div class="pilot-actions">
+        <CtaButton href={contactHref+'?topic=flow'} analytics="pilot_contact">{lang==='pl'?'Omówmy pilotaż':'Discuss a pilot'}</CtaButton>
+        <a href="#estimate">{lang==='pl'?'Policz czas zespołu':'Estimate team time'} ↓</a>
+      </div>
     </div>
+    <PilotEstimate pl={lang==='pl'} contact={contactHref} />
   </Section>
 
   <!-- WHO IT'S FOR -->
@@ -164,7 +169,7 @@ const reload = (href: string) => lang !== defaultLang && !href.startsWith(`/${la
       <h2 class="section-h2 display">{k('ctaTitle')}</h2>
       <p class="lead">{k('ctaLead')}</p>
       <div class="cluster">
-        <CtaButton href={contactHref} size="lg" reload={reload(contactHref)}>{k('ctaBook')}</CtaButton>
+        <CtaButton href={contactHref+'?topic=flow'} size="lg" reload={reload(contactHref)}>{k('ctaBook')}</CtaButton>
         <CtaButton href={servicesHref} variant="secondary" size="lg" reload={reload(servicesHref)}>{k('ctaServices')}</CtaButton>
       </div>
     </div>
@@ -173,7 +178,10 @@ const reload = (href: string) => lang !== defaultLang && !href.startsWith(`/${la
 
 <style>
   .pilot-offer{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:1.5rem;margin-top:2rem;padding:clamp(1.25rem,3vw,2.25rem);background:linear-gradient(115deg,var(--accent-soft),var(--card));border:1px solid var(--ring);border-radius:1.5rem}
-  .pilot-offer>div{flex:1 1 32rem;max-width:65ch}
+  .pilot-offer>div:first-child{flex:1 1 32rem;max-width:65ch}
+  .pilot-actions{display:flex;flex-wrap:wrap;align-items:center;gap:1.2rem;font-size:.95rem;font-weight:600}
+  .pilot-actions>a:hover{text-decoration:underline;text-underline-offset:4px}
+  :global(html:not(.js)) .pilot-actions>a{display:none}
   .pilot-offer h2{font:650 var(--step-2)/1.15 var(--font-display)}
   .pilot-offer p{margin-top:.9rem;color:var(--text-muted)}
   .page-body {

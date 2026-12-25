@@ -13,7 +13,7 @@ const calendly = site.booking.calendly;
 ---
 
 <PageHeader eyebrow={t('contact.eyebrow')} title={lang==='pl'?'Co chcesz zmienić?':'What are you working on?'}>
-  {lang==='pl'?'Wybierz temat i dopisz kilka zdań. Przygotujesz wiadomość do sprawdzenia w swojej poczcie.':'Choose a topic and add a few details. You can review the message in your email app before sending.'}
+  {lang==='pl'?'Wybierz temat i dopisz kilka zdań. Otwórz szkic w poczcie lub skopiuj treść. Ty decydujesz o wysyłce.':'Choose a topic and add a few details. Review the draft in your email app or copy the text into a message.'}
 </PageHeader>
 
 <Section>
@@ -23,20 +23,29 @@ const calendly = site.booking.calendly;
       <script is:inline async src="https://assets.calendly.com/assets/external/widget.js"></script>
     </div>
   ) : null}
-  <div class="brief" data-brief>
-    <div class="topics">
+  <div class="brief" data-brief data-lang={lang}>
+    <div class="topics" role="group" aria-label={lang==='pl'?'Temat':'Topic'}>
       {[
         ['team','Team support','Wsparcie zespołu','Which skills do you need, when and for how many hours?','Jakich umiejętności potrzebujesz, od kiedy i na ile godzin?'],
         ['flow','Workflow or integration','Proces lub integracja','What happens today? Where does the work get stuck?','Jak proces działa dzisiaj? Gdzie pojawia się problem?'],
         ['lab','Workshop','Warsztat','How many developers, what experience and what time zone?','Ile osób, jakie doświadczenie i w jakiej strefie czasowej?'],
       ].map(([value,en,pl,tip,tipPl],i)=><button type="button" aria-pressed={i===0} data-topic={value} data-tip={lang==='pl'?tipPl:tip}>{lang==='pl'?pl:en}</button>)}
     </div>
-    <label for="notes">{lang==='pl'?'Kilka słów o projekcie':'A few details about your project'}</label>
-    <textarea id="notes" rows="4" maxlength="850"></textarea>
+    <div class="line">
+      <label for="notes">{lang==='pl'?'Kilka słów o projekcie':'A few details about your project'}</label>
+      <button type="button" class="helper" data-template>{lang==='pl'?'Wstaw szablon':'Use a template'}</button>
+    </div>
+    <textarea id="notes" rows="6" maxlength="850" aria-describedby="privacy-hint"></textarea>
+    <small id="privacy-hint">{lang==='pl'?'Pomiń dane klientów i hasła.':'Leave out passwords and private client data.'}</small>
     <div class="brief-actions">
       <a href={'mailto:'+site.email} data-compose data-analytics="compose_enquiry">{lang==='pl'?'Otwórz w poczcie':'Open email draft'} ↗</a>
-      <small>{lang==='pl'?'Bez danych klientów i haseł.':'Leave out passwords and private client data.'}</small>
+      <button type="button" data-copy="message" disabled>{lang==='pl'?'Kopiuj treść':'Copy message'}</button>
     </div>
+    <div class="recipient">
+      <span data-address>{site.email}</span>
+      <button type="button" class="helper" data-copy="address">{lang==='pl'?'Kopiuj adres':'Copy address'}</button>
+    </div>
+    <small role="status" aria-live="polite"></small>
   </div>
   <script>
     document.addEventListener('astro:page-load',()=>{
@@ -45,13 +54,53 @@ const calendly = site.booking.calendly;
       const link=brief.querySelector<HTMLAnchorElement>('[data-compose]')!;
       const email=link.href.split('?')[0];
       const field=brief.querySelector('textarea')!;
+      const pl=brief.dataset.lang==='pl';
+      const template=brief.querySelector<HTMLButtonElement>('[data-template]')!;
+      const copy=brief.querySelector<HTMLButtonElement>('[data-copy=message]')!;
+      const status=brief.querySelector<HTMLElement>('[role=status]')!;
+      const address=brief.querySelector<HTMLElement>('[data-address]')!;
+      const prompts:Record<string,string[]> = pl ? {
+        team:['Zakres prac','Potrzebne umiejętności','Termin rozpoczęcia','Godziny tygodniowo','Strefa czasowa'],
+        flow:['Rodzaj zgłoszenia','Co dziś zajmuje najwięcej czasu','Oczekiwany efekt','Liczba zgłoszeń miesięcznie'],
+        lab:['Liczba uczestników','Doświadczenie z ServiceNow','Czego chcemy się nauczyć','Termin i strefa czasowa'],
+      } : {
+        team:['Project scope','Skills needed','Start date','Hours per week','Time zone'],
+        flow:['Type of request','Where we lose time','What we want to change','Cases per month'],
+        lab:['Group size','ServiceNow experience','What we want to learn','Preferred dates and time zone'],
+      };
       const buttons=[...brief.querySelectorAll<HTMLButtonElement>('[data-topic]')];
       const choose=(active:HTMLButtonElement)=>{
         buttons.forEach(b=>b.setAttribute('aria-pressed',String(b===active)));
         field.placeholder=active.dataset.tip||'';
-        field.oninput=()=>{link.href=email+'?subject='+encodeURIComponent('ServiceNow | '+active.textContent?.trim())+'&body='+encodeURIComponent(field.value)};
+        field.oninput=()=>{
+          copy.disabled=!field.value.trim();
+          template.hidden=!!field.value;
+          status.textContent='';
+          link.href=email+'?subject='+encodeURIComponent('ServiceNow | '+active.textContent?.trim())+'&body='+encodeURIComponent(field.value.replace(/\n/g,'\r\n'));
+        };
+        template.onclick=()=>{
+          if(field.value)return;
+          const lines=prompts[active.dataset.topic!].map(line=>line+': ');
+          field.value=lines.join('\n');
+          field.dispatchEvent(new Event('input'));
+          field.focus();
+          field.setSelectionRange(lines[0].length,lines[0].length);
+        };
         field.dispatchEvent(new Event('input'));
       };
+      brief.querySelectorAll<HTMLButtonElement>('[data-copy]').forEach(button=>{
+        button.onclick=async()=>{
+          const isAddress=button.dataset.copy==='address';
+          try{
+            await navigator.clipboard.writeText(isAddress?address.innerText:field.value);
+            status.textContent=isAddress?(pl?'Adres skopiowany.':'Address copied.'):(pl?'Treść skopiowana.':'Message copied.');
+          }catch{
+            if(isAddress)window.getSelection()?.selectAllChildren(address);
+            else {field.focus();field.select()}
+            status.textContent=pl?'Skopiuj zaznaczony tekst ręcznie.':'Copy the selected text manually.';
+          }
+        };
+      });
       buttons.forEach(b=>b.onclick=()=>choose(b));
       choose(buttons.find(b=>b.dataset.topic===new URLSearchParams(location.search).get('topic'))||buttons[0]);
     });
@@ -78,9 +127,16 @@ const calendly = site.booking.calendly;
 <style>
   .brief{padding:clamp(18px,3vw,34px);background:var(--card);border:1px solid var(--border-strong);border-radius:24px;margin-bottom:1.75rem}
   .topics,.brief-actions{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
-  .topics button,.brief-actions a{padding:.69rem 1.15rem;border:1px solid var(--border-strong);border-radius:40px;font-size:.95rem;font-weight:600;transition:background .28s}
+  .topics button,.brief-actions a,.brief-actions button{padding:.69rem 1.15rem;border:1px solid var(--border-strong);border-radius:40px;font-size:.95rem;font-weight:600;transition:background .28s}
   .topics button[aria-pressed=true]{background:var(--accent-soft);color:var(--accent-text);border-color:var(--accent)}
-  .brief label{display:block;font-weight:600;margin:1.35rem 0 .55rem}
+  .brief label{font-weight:600}
+  .line,.recipient{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:.45rem 1rem;margin:1.35rem 0 .55rem}
+  .recipient{justify-content:flex-start;font-size:.95rem;overflow-wrap:anywhere;border-top:1px solid var(--border);padding-top:1rem;margin-bottom:0}
+  .helper{font-size:.88rem;text-decoration:underline;text-underline-offset:4px;padding-block:.3rem;font-weight:600}
+  .brief [role=status]{display:block;min-height:1.6em}
+  .brief button:disabled{opacity:.55;cursor:default}
+  .brief button:enabled:hover{color:var(--accent-text)}
+  :global(html:not(.js)) :is(.helper,.brief-actions button,.recipient){display:none}
   .brief textarea{width:100%;padding:1rem;background:var(--bg);border:1px solid var(--border-strong);border-radius:14px;resize:vertical;font-size:1rem}
   .brief textarea::placeholder,.brief small{color:var(--text-muted)}
   .brief-actions{margin-top:1rem}
