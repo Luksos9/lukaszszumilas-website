@@ -3,15 +3,16 @@ interface Props {
   code: string;
   title: string;
   url: string;
+  action: string;
 }
-const { code, title, url } = Astro.props;
+const { code, title, url, action } = Astro.props;
 ---
 
 <a href={url} class="course-card" target="_blank" rel="noopener noreferrer">
   <span class="course-code">{code}</span>
   <h3 class="course-title">{title}</h3>
   <p class="course-blurb"><slot /></p>
-  <span class="course-cta">View on Lucky X <span aria-hidden="true">↗</span></span>
+  <span class="course-cta">{action} <span aria-hidden="true">↗</span></span>
 </a>
 
 <style>

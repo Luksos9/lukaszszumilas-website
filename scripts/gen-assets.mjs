@@ -21,7 +21,7 @@ const og = `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" vi
   </g>
   <text x="80" y="340" font-family="Arial, Helvetica, sans-serif" font-size="76" font-weight="800" fill="#faf8f4">Lukasz Szumilas</text>
   <text x="82" y="410" font-family="Arial, Helvetica, sans-serif" font-size="40" font-weight="700" fill="#e8733a">ServiceNow &amp; AI Specialist</text>
-  <text x="82" y="470" font-family="Arial, Helvetica, sans-serif" font-size="30" fill="#b9b3a8">Governed AI on ServiceNow · 17 certs · 10,000+ Udemy students</text>
+  <text x="82" y="470" font-family="Arial, Helvetica, sans-serif" font-size="30" fill="#b9b3a8">Governed AI on ServiceNow · 17 certs · 30,000+ Udemy enrollments</text>
 </svg>`;
 await sharp(Buffer.from(og)).png().toFile(path.join(PUB, 'og-default.png'));
 

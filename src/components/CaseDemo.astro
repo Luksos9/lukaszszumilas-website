@@ -1,0 +1,55 @@
+---
+const {pl} = Astro.props as {pl:boolean};
+const t = (en:string, po:string) => pl ? po : en;
+---
+<div class="record">
+  <header><span>ServiceNow / CSM</span><small>{t('Simulation','Symulacja')}</small></header>
+  <div class="body">
+    <small>CS0001042</small>
+    <h4>{t('Where is my return label?', 'Gdzie znajdę etykietę zwrotu?')}</h4>
+    <label>
+      {t('Customer allows AI','Klient zgadza się na AI')}
+      <input type="checkbox" class="consent" role="switch" checked />
+    </label>
+    <label>
+      {t('Matching help article','Dostępny artykuł pomocy')}
+      <input type="checkbox" class="source" role="switch" checked />
+    </label>
+    <div aria-live="polite" aria-atomic="true">
+      <div class="draft">
+        <strong>{t('Work notes · Internal draft','Notatki wewnętrzne · Szkic')}</strong>
+        <p>{t('Open My returns, select your order and click Download label.','W sekcji Moje zwroty wybierz zamówienie i kliknij Pobierz etykietę.')}</p>
+        <small>KB001028 · {t('Return labels','Etykiety zwrotu')}</small>
+      </div>
+      <div class="missing">
+        <strong>{t('No matching source','Brak źródła odpowiedzi')}</strong>
+        <p>{t('The draft stays empty. A support agent needs to check this order before replying.','Pole odpowiedzi pozostaje puste. Konsultant sprawdzi zamówienie, zanim odpowie klientowi.')}</p>
+      </div>
+      <div class="manual">
+        <strong>{t('Manual review','Do obsługi przez konsultanta')}</strong>
+        <p>{t('The flow skips the AI agent. No case data leaves ServiceNow and no draft is created.','Proces pomija agenta AI. Dane zostają w ServiceNow. Konsultant sam przygotuje odpowiedź.')}</p>
+      </div>
+    </div>
+  </div>
+</div>
+<style>
+.record{background:#121d24;color:#f6fafc;border:1px solid #ffffff24;border-radius:18px;box-shadow:0 18px 34px #0002;overflow:hidden}
+header,label{display:flex;align-items:center;justify-content:space-between;gap:8px}
+header{background:#20343e;padding:14px 5%;font-weight:650;font-size:.92rem}
+header span:before{content:'';display:inline-block;width:9px;height:9px;border-radius:3px;background:#a2e8bf;margin-right:8px}
+.body{padding:5%}
+small{font:500 .74rem var(--font-mono);color:#c3d6e0}
+h4{font:650 clamp(1.15rem,2vw,1.52rem)/1.22 var(--font-sans);margin:.35rem 0 1rem}
+label{cursor:pointer;border-top:1px solid #ffffff22;min-height:50px;font-size:.93rem}
+input{appearance:none;flex:none;width:46px;height:26px;border-radius:20px;background:#88939e;padding:4px;cursor:pointer}
+input:checked{background:#9be7bf}
+input:before{content:'';display:block;width:18px;height:18px;background:#112128;border-radius:50%}
+input:checked:before{transform:translateX(20px)}
+input:focus-visible{outline:2px solid white;outline-offset:4px}
+.draft,.manual,.missing{padding:15px 16px;min-height:9rem;background:#1e3039;border-radius:4px 10px 10px 4px;border-left:3px solid #ffb364;font-size:.94rem;line-height:1.45}
+strong{color:#ffd090;font-size:.86rem}
+p{margin:.5rem 0;color:#f2f6fa}
+.manual,.missing,.record:has(input:not(:checked)) .draft{display:none}
+.record:has(.consent:not(:checked)) .manual,.record:has(.consent:checked):has(.source:not(:checked)) .missing{display:block}
+@media(prefers-reduced-motion:no-preference){input:before{transition:transform .18s}}
+</style>

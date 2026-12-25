@@ -34,7 +34,7 @@ const featuredCourses = getFeaturedCourses(lang);
     <span>{lang==='pl'?'Wypróbuj ćwiczenie z warsztatu po angielsku. Jedno zgłoszenie, dwa zadania. Które zamkniesz?':'Try the workshop exercise. One request, two tasks. Which one should close?'}</span>
   </a>
   <div class="teaching-stats">
-    <StatBadge value={teachingStats.students} label={k('statStudents')} />
+    <StatBadge value={teachingStats.enrollments.toLocaleString(lang)+'+'} label={k('statStudents')} />
     <StatBadge value={`${teachingStats.rating}★`} label={k('statRating')} />
     <StatBadge value={teachingStats.courses} label={k('statCourses')} />
     <StatBadge value={teachingStats.questions} label={k('statQuestions')} />
@@ -46,7 +46,7 @@ const featuredCourses = getFeaturedCourses(lang);
   <h2 class="section-h2 display">{k('popularTitle')}</h2>
   <div class="grid-courses">
     {featuredCourses.map((c) => (
-      <CourseCard code={c.code} title={c.title} url={c.url}>{c.blurb}</CourseCard>
+      <CourseCard code={c.code} title={c.title} url={c.url} action={lang==='pl'?'Zobacz kurs w Lucky X':'View on Lucky X'}>{c.blurb}</CourseCard>
     ))}
   </div>
   <p class="muted catalog-note">{k('catalogNote')}</p>

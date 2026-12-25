@@ -16,7 +16,7 @@ const staticPages: Record<string, { title: string; tagline: string }> = {
   about: { title: 'About Lukasz Szumilas', tagline: 'Operational Efficiency Advisor' },
   newsletter: { title: 'ServiceNow Accelerator', tagline: 'Practical ServiceNow & AI, in your inbox' },
   contact: { title: 'Book a consultation', tagline: 'ServiceNow, AI & operational improvement' },
-  teaching: { title: 'Teaching', tagline: 'ServiceNow instructor · 10,000+ students taught' },
+  teaching: { title: 'Teaching', tagline: 'ServiceNow instructor · 30,000+ course enrollments' },
   blog: { title: 'Insights', tagline: 'Practical writing on ServiceNow & AI' },
 };
 
