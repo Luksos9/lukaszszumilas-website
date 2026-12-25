@@ -38,6 +38,14 @@ const reload = (href: string) => lang !== defaultLang && !href.startsWith(`/${la
       <p>{k('introP1')}</p>
       <p>{k('introP2')}</p>
     </div>
+    <div class="pilot-offer" id="pilot">
+      <div>
+        <h2>{lang==='pl'?'Pilotaż AI dla jednego typu zgłoszeń':'An AI pilot for one kind of case'}</h2>
+        <p>{lang==='pl'?'Wybierzmy powtarzalne pytanie klientów. Na danych testowych sprawdzimy trzy sytuacje. Co dostanie konsultant, gdy klient wyrazi zgodę na AI, gdy odmówi i gdy zabraknie źródła odpowiedzi?':'Pick a question your team answers every week. With sample data, we’ll check what the agent sees when a customer opts in, opts out or there’s no source for the answer.'}</p>
+        <p>{lang==='pl'?'Porównamy czas obsługi i liczbę poprawek z dotychczasowym procesem. Konsultant decyduje, czy wysłać odpowiedź.':'We’ll compare handling time and edits with the current process. The support agent decides what to send.'}</p>
+      </div>
+      <CtaButton href={contactHref+'?topic=flow'} analytics="pilot_contact">{lang==='pl'?'Omówmy pilotaż':'Discuss a pilot'}</CtaButton>
+    </div>
   </Section>
 
   <!-- WHO IT'S FOR -->
@@ -164,6 +172,10 @@ const reload = (href: string) => lang !== defaultLang && !href.startsWith(`/${la
 </Fragment>
 
 <style>
+  .pilot-offer{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:1.5rem;margin-top:2rem;padding:clamp(1.25rem,3vw,2.25rem);background:linear-gradient(115deg,var(--accent-soft),var(--card));border:1px solid var(--ring);border-radius:1.5rem}
+  .pilot-offer>div{flex:1 1 32rem;max-width:65ch}
+  .pilot-offer h2{font:650 var(--step-2)/1.15 var(--font-display)}
+  .pilot-offer p{margin-top:.9rem;color:var(--text-muted)}
   .page-body {
     max-width: var(--maxw-prose);
     font-size: var(--step-0);
