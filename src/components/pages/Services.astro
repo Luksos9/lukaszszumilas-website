@@ -26,6 +26,7 @@ const sitText = t<string[]>('pages.services.situations');
 const sectors = t<string[]>('pages.services.sectors');
 const trust = t<string[]>('pages.services.trust');
 const contactHref = localizeForNav('/contact/', lang);
+const topics: Record<string, string> = { assessment:'flow', implementations:'flow', development:'team', reviews:'team', training:'lab' };
 const reload = (href: string) => lang !== defaultLang && !href.startsWith(`/${lang}/`);
 ---
 
@@ -103,7 +104,7 @@ const reload = (href: string) => lang !== defaultLang && !href.startsWith(`/${la
             {s.outcome && (
               <p class="svc-outcome"><strong>{t('pages.services.outcomeLabel')}</strong> {s.outcome}</p>
             )}
-            <a class="svc-cta" href={contactHref} data-astro-reload={reload(contactHref) ? '' : undefined}>{t('pages.services.discuss')} <span aria-hidden="true">→</span></a>
+            <a class="svc-cta" href={contactHref+'?topic='+(topics[s.anchor] ?? 'team')} data-astro-reload={reload(contactHref) ? '' : undefined}>{t('pages.services.discuss')} <span aria-hidden="true">→</span></a>
           </div>
           {s.journey && (
             <aside class="svc-journey">

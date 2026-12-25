@@ -5,6 +5,7 @@ import Section from '../components/Section.astro';
 import CtaButton from '../components/CtaButton.astro';
 import Icon from '../components/Icon.astro';
 import OpportunityMatrix from '../components/OpportunityMatrix.astro';
+import PilotEstimate from '../components/PilotEstimate.astro';
 import { site } from '../data/site';
 
 const commonProblems = [
@@ -121,6 +122,7 @@ const faqJsonLd = {
       bets — so the roadmap is sequenced, not just a wish list.
     </p>
     <OpportunityMatrix />
+    <PilotEstimate pl={false} contact="/contact/" />
   </Section>
 
   <Section>
@@ -141,7 +143,7 @@ const faqJsonLd = {
       <h2 class="cta-h2 display">Start with an assessment</h2>
       <p class="cta-lead">Low commitment, high clarity. You leave with a plan whether or not we build it together.</p>
       <div class="cluster">
-        <CtaButton href="/contact/" size="lg">Book a consultation</CtaButton>
+        <CtaButton href="/contact/?topic=flow" size="lg">Plan a review</CtaButton>
         <CtaButton href="/services/" variant="secondary" size="lg">See all services</CtaButton>
       </div>
     </div>
