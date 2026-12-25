@@ -4,7 +4,6 @@ import Section from '../Section.astro';
 import CtaButton from '../CtaButton.astro';
 import PostCard from '../PostCard.astro';
 import ProjectShowcase from '../ProjectShowcase.astro';
-import Flight from '../Flight.astro';
 import { useTranslations, localizeForNav, defaultLang, type Lang } from '../../i18n/ui';
 import { getCaseStudies } from '../../i18n/data';
 
@@ -35,7 +34,6 @@ const offers = [
 ];
 const stack = ['ServiceNow','CSM','Flow Designer','Now Assist','Build Agent','REST APIs','ITSM','CMDB','MCP'];
 ---
-<Flight/>
 <section class="intro" id="start" data-nav={t('home.rail.start')} data-nav-icon="home">
   <div class="container opening">
     <div class="pitch">
