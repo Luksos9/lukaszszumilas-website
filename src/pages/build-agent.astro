@@ -23,6 +23,15 @@ nav [data-flight-start] img{display:block;width:clamp(54px,15vw,86px);height:aut
 *{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:20px}body{margin:0;background:#f8f6ef;color:#191a18;font:17px/1.5 Arial,sans-serif}main,nav,footer{width:min(1160px,91%);margin:auto}nav,footer,.row{display:flex;align-items:center;justify-content:space-between;gap:14px}nav{padding:21px 0;border-bottom:1px solid #bbb9b0}a{color:inherit;text-underline-offset:5px}nav a{text-decoration:none;font-size:15px}nav b{font-size:21px;letter-spacing:-.9px}nav b:before{content:'✳';margin-right:9px;color:#ed4c18;font-size:25px}nav .row{gap:28px}.hero{display:grid;grid-template-columns:1.3fr 1fr;gap:5%;align-items:center;padding:46px 0 56px}h1,h2,h3,p{margin:0}h1,h2{letter-spacing:-.065em;line-height:.98;font-weight:650}h1{font-size:clamp(54px,6.1vw,91px);margin:23px 0}h2{font-size:clamp(36px,4.4vw,63px)}.tag,small{font: bold 12px/1.5 'Courier New',monospace;text-transform:uppercase;letter-spacing:1px}.tag{display:flex;align-items:center;gap:10px}.tag:before{content:'';background:#ff602a;width:10px;height:10px;border-radius:50%}p{max-width:52ch;color:#484942}.hero p{font-size:clamp(17px,1.5vw,21px);max-width:44ch}.actions{display:flex;gap:22px;align-items:center;flex-wrap:wrap;margin-top:28px}.btn,button{display:inline-block;padding:15px 20px;text-decoration:none;background:#191a18;color:white;border:0;border-radius:7px;cursor:pointer;font:bold 16px Arial}.btn:hover,button:hover{background:#bd390c;color:white}.photo{position:relative;overflow:hidden;height:clamp(440px,40vw,560px);background:#ff602a;border-radius:18px}.photo img{position:absolute;height:124%;left:50%;transform:translateX(-50%);top:3%}.photo:before{content:'';position:absolute;inset:0;background:repeating-radial-gradient(circle at 50% 45%,transparent 0 36px,#ffbb9488 37px 38px)}.caption{position:absolute;bottom:18px;left:18px;padding:12px 17px;background:#faf9f2;border-radius:8px;font-size:14px}.caption b{display:block;font-size:18px;letter-spacing:-.5px}.lab{background:#1b201e;color:#fff;padding:5%;border-radius:18px;display:grid;grid-template-columns:1fr 1.08fr;gap:6%;align-items:center}.lab p{color:#d2d7d2;margin-top:18px}.lab h2,.offer h2{margin-top:22px}.console{background:#f8f6ef;color:#181917;padding:6%;border-radius:13px}.task{padding:20px 0;border-bottom:1px solid #c8c8bd;font-size:16px}.task span{font:bold 12px monospace;border-radius:5px;background:#d9e8ff;padding:6px}.task .closed{background:#b4edbc}.console button{margin:20px 0 14px;width:100%}.console #result{font-size:15px;min-height:74px}.offer{padding:72px 0}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-top:40px}.grid article{border-top:1px solid;padding:18px 0}.grid small{color:#ab3200}h3{letter-spacing:-.7px;font-size:23px;margin:12px 0}.end{padding:5%;background:#ff602a;border-radius:16px}.end p{color:#161916;margin-top:20px}footer{padding:30px 0;font-size:14px}a:focus-visible,button:focus-visible{outline:3px solid #3475ff;outline-offset:3px}
 @media(max-width:800px){.hero,.lab,.grid{grid-template-columns:1fr;gap:28px}.hero{padding:30px 0}.photo{height:400px}.photo img{max-width:115%;object-fit:contain;object-position:top}.lab,.end{padding:26px 18px}.grid{gap:10px}nav .extra{display:none}nav b{font-size:18px}nav .row{gap:8px}.offer{padding:42px 0}footer{flex-wrap:wrap}h1{font-size:clamp(43px,10.8vw,66px)}.actions{gap:15px}.tag{font-size:11px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+#outcome{margin-top:32px;padding:5%;border:1px solid #ffffff30;border-radius:18px;display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:center}
+#outcome h2{margin:18px 0;font-size:clamp(34px,4vw,54px)}
+#outcome fieldset{margin:0;padding:0;border:0;min-width:0}
+#outcome legend{font-weight:600;margin-bottom:12px}
+#outcome label{display:flex;align-items:center;gap:10px;padding:12px 0;cursor:pointer;border-bottom:1px solid #ffffff26}
+#outcome input{width:20px;height:20px;accent-color:#ff994e;flex:none}
+#outcome output{display:block;color:#ffb47b;margin:18px 0;min-height:4.5em}
+#outcome a{display:inline-block;margin-top:18px}
+@media(max-width:800px){#outcome{grid-template-columns:1fr;padding:24px 6%}}
 #checklist{display:grid;grid-template-columns:2fr 3fr;gap:5%;border-top:1px solid #ffffff26;padding:48px 0 64px}
 #checklist h2{margin:18px 0;font-size:clamp(34px,3.8vw,52px)}
 #checklist .actions{gap:16px}
@@ -59,6 +68,40 @@ nav [data-flight-start] img{display:block;width:clamp(54px,15vw,86px);height:aut
 <div class="row task"><b>01 &nbsp; Receive battery</b><span id="one">Open</span></div>
 <div class="row task"><b>02 &nbsp; Send label</b><span id="two">Open</span></div>
 <button id="run">Run the flow →</button><div id="result" aria-live="polite">Expected result: only the label task should close.</div><a href="#checklist">Get the four tests ↓</a></div></section>
+<section id="outcome" aria-labelledby="outcome-title">
+  <div>
+    <div class="tag">Case 02 / Predict the result</div>
+    <h2 id="outcome-title">The warehouse finished. Why did the request fail?</h2>
+    <p>Only the warehouse task should decide the result. The flow waits for that task, then reads the newest task on the request. Someone added a second task while the warehouse was working.</p>
+    <a href="#workshop">Bring this exercise to your team ↓</a>
+  </div>
+  <fieldset>
+    <legend>Which task should the flow read?</legend>
+    <label><input type="radio" name="source" value="latest" checked />T42 · Follow-up · Created at 09:15</label>
+    <label><input type="radio" name="source" value="original" />T41 · Warehouse · Created at 09:00</label>
+    <p id="states"></p>
+    <output aria-live="polite" id="verdict"></output>
+    <button type="button" id="swap">Swap the task results</button>
+  </fieldset>
+</section>
+<script is:inline>
+{
+  const section = document.getElementById('outcome');
+  let warehouseDone = true;
+  function showResult() {
+    const correct = section.querySelector('input:checked').value === 'original';
+    const status = done => done ? 'Complete' : 'Incomplete';
+    const actual = correct ? warehouseDone : !warehouseDone;
+    section.querySelector('#states').textContent = 'T41: ' + status(warehouseDone) + ' · T42: ' + status(!warehouseDone);
+    section.querySelector('#verdict').textContent = 'Request: Closed ' + status(actual) + '. ' +
+      (correct ? 'Correct. Read the same task ID you waited for. Swap the results to test the opposite case.' :
+        'Expected Closed ' + status(warehouseDone) + '. T42 was created later, but it does not tell you what the warehouse did.');
+  }
+  section.addEventListener('change', showResult);
+  section.querySelector('#swap').onclick = () => { warehouseDone = !warehouseDone; showResult(); };
+  showResult();
+}
+</script>
 <section id="workshop" class="offer"><div class="tag">Live online · English · Up to 10 people</div><h2>Bring your team.<br>Leave with a review checklist.</h2>
 <div class="grid"><article><small>01 / 30 minutes</small><h3>Reproduce the mistake</h3><p>Follow a fictional return from the customer call to the warehouse. Compare the process with the simulated flow.</p></article><article><small>02 / 30 minutes</small><h3>Test it in pairs</h3><p>Try one task, two tasks, a missing ID and a repeat run. Write down what must stay open in each case.</p></article><article><small>03 / 30 minutes</small><h3>Review the fix</h3><p>Change how the flow selects a task. Run the tests again and take home a checklist for your next review.</p></article></div></section>
 <section id="checklist" aria-labelledby="check-title">
