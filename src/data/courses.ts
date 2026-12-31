@@ -34,7 +34,7 @@ export const featuredCourses: Course[] = [
 
 export const teachingStats = {
   enrollments: 30000,
-  rating: '4.6',
+  rating: '4.5',
   courses: '18',
   questions: '4,800+',
 };

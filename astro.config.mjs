@@ -39,10 +39,10 @@ export default defineConfig({
         defaultLocale: 'en',
         locales: { en: 'en', pl: 'pl' },
       },
-      // Keep redirect stubs and the 404 page out of the sitemap.
+      // Exclude redirect stubs, the 404 page and the internal hero preview.
       filter: (page) => {
         const pathname = new URL(page).pathname;
-        if (pathname.startsWith('/404')) return false;
+        if (pathname.startsWith('/404') || pathname === '/hero-lab/') return false;
         return !Object.prototype.hasOwnProperty.call(ghostRedirects, pathname);
       },
     }),

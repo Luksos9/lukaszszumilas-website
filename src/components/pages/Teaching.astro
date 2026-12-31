@@ -29,9 +29,9 @@ const featuredCourses = getFeaturedCourses(lang);
     <p>{k('p3')}</p>
   </div>
 
-  <a class="lab-invite" href="/build-agent/index.html" data-astro-reload>
-    <strong>ServiceNow Build Agent ↗</strong>
-    <span>{lang==='pl'?'Wypróbuj ćwiczenie z warsztatu po angielsku. Jedno zgłoszenie, dwa zadania. Które zamkniesz?':'Try the workshop exercise. One request, two tasks. Which one should close?'}</span>
+  <a class="lab-invite" href="/build-agent/?via=teaching#course" data-astro-reload>
+    <strong>ServiceNow Build Agent in Practice ↗</strong>
+    <span>{lang==='pl'?'Nagrywam kurs po angielsku na Udemy. Poznaj Build Agenta i zobacz, jak z pomocą AI przejść od pomysłu do działającej aplikacji w ServiceNow.':'I’m recording a course for Udemy. Learn when to use Build Agent and how to turn an idea into a working ServiceNow app with AI.'}</span>
   </a>
   <div class="teaching-stats">
     <StatBadge value={teachingStats.enrollments.toLocaleString(lang)+'+'} label={k('statStudents')} />

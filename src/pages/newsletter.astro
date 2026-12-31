@@ -20,8 +20,19 @@ import { site } from '../data/site';
         <li>No spam. I send only when there's something worth reading.</li>
       </ul>
       <div class="nl-box">
-        <NewsletterForm variant="card" />
-        <p class="muted nl-note">Unsubscribe anytime. Your email stays between us.</p>
+        {site.newsletter.kitFormId ? (
+          <>
+            <NewsletterForm variant="card" />
+            <p class="muted nl-note">Unsubscribe anytime.</p>
+          </>
+        ) : (
+          <>
+            <p><strong>Newsletter sign-up is currently closed.</strong></p>
+            <p class="muted nl-note">See how I use Build Agent to turn a rough idea into a plan for a ServiceNow app. You can try the prompt without signing up.</p>
+            <p class="nl-note"><a data-astro-reload href="/build-agent/?via=newsletter#course">Explore the upcoming Udemy course ↗</a></p>
+            <p class="nl-note"><a href="/blog/">Read the latest articles</a></p>
+          </>
+        )}
       </div>
     </div>
   </Section>

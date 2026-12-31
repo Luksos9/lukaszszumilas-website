@@ -2,6 +2,7 @@
 title: "ServiceNow Dynamic Filters, Explained"
 description: "Dynamic filters make reference fields and reports far more flexible. Here is how they work and where they earn their keep."
 pubDate: 2023-10-22
+updatedDate: 2026-12-31
 tags: ["servicenow"]
 heroImage: "/images/blog/unleashing-the-power-of-servicenows-dynamic-filters-hero-funnel.webp"
 ghostSlug: "unleashing-the-power-of-servicenows-dynamic-filters"
@@ -112,7 +113,7 @@ As you can see each user will now be able to select this whenever they need in a
 
 Lets see now how to **create** a **Dynamic Filter:**
 
-1.  **Go to System Definition > Dynamic System Options**
+1.  Go to [**System Definition > Dynamic Filter Options**](https://www.servicenow.com/docs/r/platform-user-interface/t_DynamicFilterOptions.html).
 2.  **Select "New".**
 3.  **Populate the fields.**
 

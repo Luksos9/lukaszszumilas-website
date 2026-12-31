@@ -18,6 +18,13 @@ const { post, readingTime, prev, next } = Astro.props;
 const { title, description, pubDate, updatedDate, tags, heroImage, ogImage, canonicalURL } =
   post.data;
 
+const cases: Record<string, [string, string]> = {
+  'maximizing-efficiency-in-servicenow-get-vs-next': ['get_next', 'How would you explain a record lookup to Build Agent?'],
+  'claude-and-servicenow': ['claude', 'When would you use AI inside ServiceNow?'],
+  'ai-governance-in-servicenow': ['governance', 'What do you review before approving an AI-generated plan?'],
+  'servicenow-service-portal-introduction-for-beginner': ['portal', 'Could you make an existing request form easier to use?'],
+};
+const example = cases[post.id];
 const postUrl = canonicalURL ?? new URL(`/blog/${post.id}/`, site.url).href;
 const postImage = new URL(ogImage ?? heroImage ?? `/og/blog/${post.id}.png`, site.url).href;
 const articleJsonLd = {
@@ -84,6 +91,15 @@ const breadcrumbJsonLd = {
       </div>
     </div>
 
+    {example ? (
+      <aside class="post-newsletter container container-narrow">
+        <a class="lab-invite" data-astro-reload data-analytics="build_agent_example"
+           href={`/build-agent/?via=${example[0]}#course`}>
+          <strong>{example[1]}</strong>
+          <span>See how I use AI in ServiceNow and explore my upcoming Build Agent course ↗</span>
+        </a>
+      </aside>
+    ) : site.newsletter.kitFormId && (
     <aside class="post-newsletter container container-narrow">
       <div class="nl-inline">
         <div class="nl-inline-text">
@@ -94,6 +110,7 @@ const breadcrumbJsonLd = {
         <NewsletterForm />
       </div>
     </aside>
+    )}
 
     {(prev || next) && (
       <nav class="post-nav container container-narrow" aria-label="More posts">

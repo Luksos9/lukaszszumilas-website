@@ -1,5 +1,13 @@
 ---
 import Flight from '../components/Flight.astro';
+import { site } from '../data/site';
+const pageTitle = 'ServiceNow Build Agent in Practice | Łukasz Szumilas';
+const intro = 'Learn how to build ServiceNow apps with AI. Compare tools, try a planning prompt and explore my upcoming Udemy course or a live team workshop.';
+const canonical = new URL('/build-agent/', site.url).href;
+const card = new URL('/og/build-agent.png', site.url).href;
+const subject = 'Build Agent | Udemy launch';
+const request = 'Please email me once when ServiceNow Build Agent in Practice is available on Udemy.';
+const notify = 'mailto:' + site.email + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(request);
 const checks = [
   ['One open task', 'Start with “Send label” as the only open task. Send its ID and check that it closes.'],
   ['Two open tasks', 'Put “Receive battery” first and send the label task ID. The label task should close and the battery task should stay open.'],
@@ -16,7 +24,17 @@ const template = [
 ---
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ServiceNow Build Agent workshop | Łukasz Szumilas</title>
+<title>{pageTitle}</title>
+<meta name="description" content={intro}>
+<link rel="canonical" href={canonical}>
+<meta property="og:type" content="website">
+<meta property="og:url" content={canonical}>
+<meta property="og:title" content={pageTitle}>
+<meta property="og:description" content={intro}>
+<meta property="og:image" content={card}>
+<meta property="og:image:alt" content="ServiceNow Build Agent in Practice. An upcoming Udemy course by Łukasz Szumilas.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content={card}>
 <style is:inline>
 nav [data-flight-start] img{display:block;width:clamp(54px,15vw,86px);height:auto}
 .end .btn-arrow{position:relative;display:inline-block;width:1.6em;text-align:center}
@@ -45,22 +63,98 @@ nav [data-flight-start] img{display:block;width:clamp(54px,15vw,86px);height:aut
   #checklist label:after{content:'';flex:0 0 25%;border-bottom:1px dotted #999;align-self:stretch}
   #checklist:after{content:'Łukasz Szumilas · lukaszszumilas.com/build-agent/';display:block;margin-top:24px;font-size:13px}
 }
-</style><link rel="stylesheet" href="/build-agent/motion.css"></head>
+</style><link rel="stylesheet" href="/build-agent/motion.css"><style is:inline>
+.hero h1{font-size:clamp(43px,5.75vw,83px)}
+.hero .actions{gap:15px 20px}
+.hero .actions a:not(.btn){font-size:16px}
+.hero .tag{line-height:1.55}
+#course{padding:clamp(36px,6vw,80px) 0;border-block:1px solid #ffffff26;display:grid;grid-template-columns:1fr 1.06fr;gap:5%;align-items:center}
+#course h2{margin:19px 0;max-width:16ch;font-size:clamp(38px,4.4vw,63px);line-height:1.04}
+#course h2 span,.prompt-demo summary,#tools .source a{color:#ffab69}
+#course .mail-note{margin-top:14px;font-size:15px;max-width:49ch}
+#course .mail-note a{overflow-wrap:anywhere}
+#course p+p{margin-top:13px}
+#course .actions{margin-top:23px}
+.prompt-demo{background:radial-gradient(ellipse at 10% 0%,#422319,transparent 58%),#19191f;border:1px solid #ffffff30;border-radius:20px;padding:clamp(19px,2.4vw,32px)}
+.prompt-demo h3{line-height:1.16;font-size:clamp(23px,2vw,30px);margin:14px 0}
+.prompt-demo details{border-top:1px solid #ffffff2a}
+.prompt-demo details:first-of-type{margin-top:20px}
+.prompt-demo summary{font-weight:600;cursor:pointer;padding:15px 0}
+.prompt-demo summary:focus-visible{outline:2px solid currentColor}
+.prompt-demo details p{padding:0 0 16px}
+.prompt-demo [data-sample]{border-left:3px solid #ffa263;padding:3px 0 3px 15px;color:#fff}
+.prompt-demo .copy-prompt{margin:16px 0;padding:10px 15px;font-size:15px}
+.prompt-demo .takeaway{color:#ace5cd;font-size:15px;padding-top:12px;border-top:1px solid #ffffff2a}
+#tools .source{margin-top:26px;font-size:15px;max-width:75ch}
+#tools article h3{line-height:1.2}
+#tools article p{font-size:17px}
+#workshop{border-top:1px solid #ffffff26}
+#workshop .actions{margin-top:28px}
+.console .case-links{display:flex;flex-wrap:wrap;gap:12px 22px;font-size:15px}
+.lab{margin-bottom:38px}
+@media(max-width:800px){#course{grid-template-columns:minmax(0,1fr);gap:26px}.console{min-width:0}nav .row{gap:15px}.hero h1{font-size:clamp(36px,11vw,65px)}.hero .photo{height:clamp(270px,81vw,400px)}}
+@media(max-width:420px){.hero .actions{gap:13px;font-size:15px}.hero .actions a:not(.btn){font-size:14px}.lab .task{font-size:14px}.lab .console{padding:14px}.console button{white-space:normal}}
+@media print{#course,#tools{display:none!important}}
+</style></head>
 <body>
-<nav><a data-flight-start href="/"><img src="/logo-mark-dark.webp" width="460" height="198" alt="Łukasz Szumilas" /></a><div class="row"><a class="extra" href="#lab">Try the case</a><a class="extra" href="#workshop">Workshop</a><a href="/contact/?topic=lab">Get in touch ↗</a></div></nav>
+<nav><a data-flight-start href="/"><img src="/logo-mark-dark.webp" width="460" height="198" alt="Łukasz Szumilas" /></a><div class="row"><a href="#course">Course</a><a class="extra" href="#tools">Compare tools</a><a href="#workshop">Workshop</a><a class="extra" href="/contact/?topic=lab">Get in touch ↗</a></div></nav>
 <Flight />
-<main><section class="hero"><div><div class="tag">ServiceNow Build Agent workshop</div>
-<h1><span>The flow ran.</span><span>It closed the</span><span>wrong task.</span></h1>
-<p>I teach ServiceNow teams how to catch mistakes in AI-generated workflows before they reach customers. Try the first case in under a minute.</p>
-<div class="actions"><a class="btn" href="#lab">Try the case ↓</a><a href="#workshop">See the 90-minute workshop</a></div></div>
+<main>
+<section class="hero"><div>
+  <div class="tag">ServiceNow Build Agent · Upcoming Udemy course</div>
+  <h1><span>Build better</span> <span>ServiceNow apps</span> <span>with AI.</span></h1>
+  <p>Build Agent is ServiceNow’s AI tool for creating and editing apps. Describe what you need in ServiceNow Studio or the ServiceNow IDE. You can review a plan, then ask it to build a first version your team can try.</p>
+  <div class="actions"><a class="btn" href="#course">Explore the course ↓</a><a href="#tools">Compare tools</a><a href="#workshop">Team workshop</a></div>
+</div>
 <div class="photo"><div class="cross"></div><div class="orbit"></div><img alt="Łukasz Szumilas" src="/lukasz-cutout.webp"><div class="caption"><b>Łukasz Szumilas</b>ServiceNow consultant & instructor</div></div></section>
-<section class="lab" id="lab"><div><div class="tag">Volta Care / Interactive simulation</div><h2>One request.<br>Two tasks.</h2><p>A customer needs to return a battery. The shipping label is ready. The warehouse hasn’t received the battery yet.</p><p>The flow picks the first open task on the request. Which task will it close?</p></div>
+<section id="course" aria-labelledby="course-title">
+  <div>
+    <div class="tag">Coming to Udemy · English</div>
+    <h2 id="course-title">ServiceNow Build Agent <span>in Practice</span></h2>
+    <p>What would you ask AI to build first? I’d start with a small request that people can try, then use their feedback to refine it.</p>
+    <p>I’m recording a self-paced course for ServiceNow developers and admins. We’ll take a request from the first prompt to a working catalog item and flow. I’ll show you how to review the plan and test the result as a user.</p>
+    <div class="actions"><a id="notify" class="btn" href={notify}>Request a launch email ↗</a></div>
+    <p class="mail-note">This opens your email app. Send the message to request one email when the course goes live. You can also write to <a href={notify}>{site.email}</a>.</p>
+  </div>
+  <div class="prompt-demo" id="approach">
+    <small>How I work with AI · Example</small>
+    <h3>“We need a way to request software.”</h3>
+    <p>My first step is to check the Service Catalog. If a team already has a request form, we can build on it and keep one place for employees to go.</p>
+    <details id="reason">
+      <summary>See the prompt I’d use</summary>
+      <p data-sample>Plan a change to our existing software request. Reuse the approval subflow. Standard software is pre-approved. For paid add-ons, ask the employee’s manager once. List the assumptions I need to confirm before you change anything.</p>
+      <button type="button" class="copy-prompt" hidden>Copy prompt</button>
+    </details>
+    <details>
+      <summary>What would I check in the plan?</summary>
+      <p>Where does the pre-approved list come from? I’d use the existing software catalog as the source. If the approval subflow already asks the manager, the new flow can use its decision directly.</p>
+    </details>
+    <details>
+      <summary>How do I know it helped?</summary>
+      <p>Try one standard request and one paid add-on as an employee. The first should go straight to fulfilment. The second should wait for one manager decision. Compare the number of approval steps with the original process.</p>
+    </details>
+    <p class="takeaway">The goal is simple. Employees get standard software without waiting for a manager.</p>
+  </div>
+</section>
+<section id="tools" class="offer" aria-labelledby="tools-title">
+  <div class="tag">Choosing a tool</div>
+  <h2 id="tools-title">When would I use Build Agent?</h2>
+  <div class="grid">
+    <article><small>01 / Prototype an app</small><h3>Build Agent</h3><p>I’d use it when the form and the flow need to work together. We can turn a short description into a draft people can try while we’re still deciding how the process should work.</p></article>
+    <article><small>02 / Adjust a rule</small><h3>Workflow Studio</h3><p>If I know exactly which condition needs to change, I’d open the existing flow and edit it visually. I can check the trigger and test the new branch in place.</p></article>
+    <article><small>03 / Draft a catalog item</small><h3>Otto for Creator</h3><p>For a single request form, I’d start with the AI tools in Service Catalog to draft the questions and approvals. You may know these tools as Now Assist for Creator.</p></article>
+  </div>
+  <p class="source">Available features depend on your ServiceNow release and access. <a href="https://www.servicenow.com/docs/r/application-development/vibe-coding-tool-comparison.html">Compare tools in the ServiceNow documentation ↗</a></p>
+</section>
+<section id="workshop" class="offer"><div class="tag">90-minute workshop · Live online · English · Up to 10 people</div><h2>Build and test with your team.</h2>
+<div class="grid"><article><small>01 / 30 minutes</small><h3>Define the expected result</h3><p>Follow a fictional return from the customer call to the warehouse. Compare the process with the simulated flow.</p></article><article><small>02 / 30 minutes</small><h3>Test it in pairs</h3><p>Try one task, two tasks, a missing ID and a repeat run. Write down what must stay open in each case.</p></article><article><small>03 / 30 minutes</small><h3>Review the design</h3><p>Change how the flow selects a task. Run the tests again and take home a checklist for your next review.</p></article></div>
+<div class="actions"><a class="btn" href="/contact/?topic=lab">Discuss a workshop ↗</a><a href="#lab">Try the simulation ↓</a></div>
+</section>
+<section class="lab" id="lab"><div><div class="tag">Workshop exercise · Interactive simulation</div><h2>One request.<br>Two tasks.</h2><p>A customer needs to return a battery. The shipping label is ready. The warehouse hasn’t received the battery yet.</p><p>The flow picks the first open task on the request. Which task will it close?</p></div>
 <div class="console"><div class="row"><small>RITM0042</small><small>Return kit</small></div>
 <div class="row task"><b>01 &nbsp; Receive battery</b><span id="one">Open</span></div>
 <div class="row task"><b>02 &nbsp; Send label</b><span id="two">Open</span></div>
-<button id="run">Run the flow →</button><div id="result" aria-live="polite">Expected result: only the label task should close.</div><a href="#checklist">Get the four tests ↓</a></div></section>
-<section id="workshop" class="offer"><div class="tag">Live online · English · Up to 10 people</div><h2>Bring your team.<br>Leave with a review checklist.</h2>
-<div class="grid"><article><small>01 / 30 minutes</small><h3>Reproduce the mistake</h3><p>Follow a fictional return from the customer call to the warehouse. Compare the process with the simulated flow.</p></article><article><small>02 / 30 minutes</small><h3>Test it in pairs</h3><p>Try one task, two tasks, a missing ID and a repeat run. Write down what must stay open in each case.</p></article><article><small>03 / 30 minutes</small><h3>Review the fix</h3><p>Change how the flow selects a task. Run the tests again and take home a checklist for your next review.</p></article></div></section>
+<button id="run">Run the flow →</button><div id="result" aria-live="polite">Only the label task should close.</div><div class="case-links"><a href="#course">Explore the course ↑</a><a href="#checklist">Get the four tests ↓</a></div></div></section>
 <section id="checklist" aria-labelledby="check-title">
   <div>
     <div class="tag">Volta Care / Fictional return</div>
@@ -94,6 +188,33 @@ run.onclick=()=>{
   tasks.forEach((t,i)=>{const done=closed===i+1;t.textContent=done?'Closed':'Open';t.classList.toggle('closed',done)});
   run.textContent=next;
   result.textContent=message;
+};
+// Only pass known placement names to the email subject. No identifiers or storage.
+const originKey = new URLSearchParams(location.search).get('via');
+const placements = ['cad','teaching','get_next','claude','governance','portal','linkedin_profile','youtube','newsletter','home','lucky_home'];
+if (originKey && placements.includes(originKey)) {
+  document.querySelectorAll('#course a[href^="mailto:"]').forEach(link => {
+    const url = new URL(link.href);
+    const title = url.searchParams.get('subject') + ' [' + originKey + ']';
+    link.href = 'mailto:' + url.pathname + '?subject=' + encodeURIComponent(title) + '&body=' + encodeURIComponent(url.searchParams.get('body'));
+  });
+}
+const copyPrompt=document.querySelector('.copy-prompt');
+const sample=document.querySelector('[data-sample]');
+copyPrompt.hidden=false;
+copyPrompt.onclick=async()=>{
+  try {
+    await navigator.clipboard.writeText(sample.textContent.trim());
+    copyPrompt.textContent='Prompt copied';
+  } catch {
+    const selection=window.getSelection();
+    const range=document.createRange();
+    range.selectNodeContents(sample);
+    selection.removeAllRanges();
+    selection.addRange(range);
+    copyPrompt.textContent='Text selected. Copy it manually.';
+  }
+  setTimeout(()=>copyPrompt.textContent='Copy prompt',2500);
 };
 const lab=document.querySelector('.lab');
 run.addEventListener('click',()=>lab.dataset.step=step);

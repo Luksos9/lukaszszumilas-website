@@ -2,6 +2,7 @@
 title: "AI Governance on ServiceNow, in plain terms"
 description: "Before AI touches production ServiceNow, your security team wants answers to a few questions. Here's the governance that gets them to yes."
 pubDate: 2026-05-23
+updatedDate: 2026-12-31
 tags: ["ai", "servicenow", "governance"]
 draft: false
 ---
@@ -20,7 +21,11 @@ AI should never use a shared admin login or a borrowed human credential. It auth
 
 ## What did it do?
 
-Audit is non-negotiable. Every read and write an AI makes should land in the audit history exactly as a person's would. If you can't reconstruct what the AI touched last Tuesday, you're running on hope. ACLs and `sys_audit` already do this work. The job is making sure the AI runs through them, not around them.
+Suppose an agent says it checked a return request and changed the assignment group. How would you verify each claim?
+
+[Access control rules](https://www.servicenow.com/docs/r/platform-security/access-control/exploring-access-control-list.html) define what the identity can access. If the table and field are audited, check [`sys_audit`](https://www.servicenow.com/docs/r/platform-security/c_UnderstandingTheSysAuditTable.html) for the old and new group on that record.
+
+The change history alone can’t tell you which request the agent read. Look for a log entry that ties a successful read of that record to the agent’s run. If you don’t have that evidence, record the read as unverified.
 
 ## How bad is the worst case?
 

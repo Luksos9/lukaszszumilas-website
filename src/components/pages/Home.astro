@@ -30,7 +30,7 @@ const tr = (en: string, po: string) => pl ? po : en;
 const offers = [
   ['01',tr('Add a developer','Wzmocnij zespół'),tr('I take on a defined part of your CSM, Service Portal or Flow Designer backlog. We agree on the hours and the first release together.','Przejmę część zadań w CSM, Service Portal lub Flow Designer. Ustalimy liczbę godzin i zakres pierwszego wdrożenia.'),tr('Discuss a contract','Omówmy kontrakt'), url.contact+'?topic=team','team'],
   ['02',tr('Fix a workflow','Usprawnij proces'),tr('Show me one request that keeps bouncing between teams. I’ll map the handoffs, build a fix and test it with the people who use it.','Pokaż mi zgłoszenie, które wraca między zespołami. Sprawdzę, gdzie utknęło, wdrożę zmianę i przetestuję ją z użytkownikami.'),tr('Describe a process','Opisz proces'),url.contact+'?topic=flow','flow'],
-  ['03',tr('Train your team','Przeszkol zespół'),tr('In a 90-minute Build Agent lab, your developers catch a subtle bug and leave with four tests they can use in their next review.','W 90 minut znajdziemy błąd w automatyzacji i przećwiczymy cztery testy przydatne przy kolejnym przeglądzie. Warsztat po angielsku.'),tr('View the workshop','Zobacz warsztat'),'/build-agent/index.html','lab']
+  ['03',tr('Train your team','Przeszkol zespół'),tr('In a 90-minute Build Agent workshop, your team learns to turn a business rule into four practical tests for an AI-assisted workflow.','W 90 minut pokażę zespołowi, jak przełożyć wymaganie biznesowe na cztery testy procesu tworzonego z AI. Warsztat po angielsku.'),tr('View the workshop','Zobacz warsztat'),'/build-agent/#workshop','lab']
 ];
 const stack = ['ServiceNow','CSM','Flow Designer','Now Assist','Build Agent','REST APIs','ITSM','CMDB','MCP'];
 ---
@@ -72,21 +72,22 @@ const stack = ['ServiceNow','CSM','Flow Designer','Now Assist','Build Agent','RE
 </section>
 <section id="demo" class="lab-zone" data-nav="Demo" data-nav-icon="sparkle">
  <div class="container lab-layout">
-  <div data-reveal><p class="eyebrow">{tr('Interactive demo','Interaktywne demo')} / Volta Care</p>
-  <h2>{tr('The flow ran.','Proces zadziałał.')} <em>{tr('It closed the wrong task.','Zamknął złe zadanie.')}</em></h2>
-  <p>{tr('A customer has the return label. The battery is still at home. See what happens when the flow picks the first open task on the request.','Klient ma już etykietę zwrotu. Bateria nadal leży u niego w domu. Zobacz, co się stanie, gdy proces zamknie pierwsze otwarte zadanie z tego zgłoszenia.')}</p>
-  <a class="see-all" href="/build-agent/index.html" data-astro-reload>{tr('See the Build Agent workshop','Warsztat Build Agent po angielsku')} ↗</a></div>
+  <div data-reveal>
+    <p class="eyebrow">ServiceNow Build Agent</p>
+    <h2>{tr('How I build ServiceNow apps','Jak tworzę aplikacje ServiceNow')} <em>{tr('with AI.','z pomocą AI.')}</em></h2>
+    <p>{tr('Build Agent can turn a plain-language request into a first version of an app. I’ll show you how to guide it with what your team already knows about the process.','Build Agent potrafi przygotować pierwszą wersję aplikacji na podstawie krótkiego opisu. Pokażę Ci, jak do pracy z AI wykorzystać to, co Twój zespół już wie o procesie.')}</p>
+    <a class="see-all" href="/build-agent/?via=home#course" data-astro-reload>{tr('Explore my upcoming Udemy course','Zobacz zapowiedź mojego kursu na Udemy')} ↗</a>
+  </div>
   <div class="simulation" data-reveal data-sim>
-    <div class="simhead"><small>RITM0042</small><small>{tr('Simulation','Symulacja')}</small></div>
-    {[tr('Receive battery','Przyjmij baterię'),tr('Send label','Wyślij etykietę')].map((s,i)=><div class="task"><small>0{i+1}</small>{s}<b>{tr('Open','Otwarte')}</b></div>)}
+    <div class="simhead"><small>{tr('Try it','Wypróbuj')}</small><small>{tr('From idea to plan','Od pomysłu do planu')}</small></div>
+    <h3>{tr('“Can we simplify software requests?”','„Czy możemy uprościć zamawianie oprogramowania?”')}</h3>
     <div class="feedback" aria-live="polite">
-      <p>{tr('Only the label task should close.','Tylko zadanie z etykietą powinno się zamknąć.')}</p>
-      <p hidden>{tr('The warehouse shows a delivery that never arrived. Both tasks share a request ID. Try the unique label task ID.','Magazyn widzi dostawę, której nie było. Zadania mają wspólny numer zgłoszenia. Użyj identyfikatora zadania z etykietą.')}</p>
-      <p hidden>{tr('The corrected flow closes only the label task. What happens if the same event arrives twice?','Po poprawce zamyka się tylko zadanie z etykietą. Co się stanie, jeśli zdarzenie przyjdzie dwa razy?')}</p>
-      <p hidden>{tr('The label task is already closed. The flow skips it. The warehouse task stays open.','Zadanie z etykietą jest już zamknięte. Proces je pomija. Zadanie magazynu pozostaje otwarte.')}</p>
-      <p hidden>{tr('No task ID. The flow stops for review before it changes anything. The warehouse is still waiting for the battery.','Brak ID zadania. Proces zatrzymuje się do weryfikacji bez zmian w zadaniach. Magazyn nadal czeka na baterię.')}</p>
+      <p>{tr('Start with a question. Does the Service Catalog already have a form employees use? Let’s say it does. What would you ask AI for next?','Zacznij od pytania, czy pracownicy mają już formularz w katalogu usług. Załóżmy, że tak. O co teraz poprosisz AI?')}</p>
+      <p hidden>{tr('I’d ask Build Agent for a plan. Reuse the current form. Send standard software straight to fulfilment. Ask the manager for approval only for paid add-ons.','Poprosiłbym Build Agenta o plan. Wykorzystaj obecny formularz. Standardowe oprogramowanie skieruj od razu do realizacji. Zgody przełożonego wymagaj tylko przy płatnych dodatkach.')}</p>
+      <p hidden>{tr('I’d check how our existing approval subflow works. If it already gets the manager’s decision, the new flow can reuse it.','Sprawdzam, jak działa istniejący mechanizm akceptacji. Jeśli już zbiera decyzję przełożonego, nowy proces może z niej skorzystać.')}</p>
+      <p hidden>{tr('Try the form as an employee. Standard software should go straight to fulfilment. A paid add-on should need just one approval. That’s a result the team can measure.','Testuję formularz jako pracownik. Standardowy program trafia prosto do realizacji, a płatny dodatek wymaga jednej akceptacji. Taką zmianę zespół może zmierzyć.')}</p>
     </div>
-    <button data-analytics="flow_demo" data-open={tr('Open','Otwarte')} data-closed={tr('Closed','Zamknięte')}>{[tr('Run the flow','Uruchom proces'),tr('Retry with the task ID','Spróbuj od nowa z ID zadania'),tr('Repeat the event','Powtórz zdarzenie'),tr('Try without an ID','Sprawdź bez ID'),tr('Reset demo','Powtórz demo')].map((label,i)=><span hidden={i!==0}>{label} →</span>)}</button>
+    <button type="button" data-analytics="build_agent_plan">{[tr('See my prompt','Zobacz mój prompt'),tr('Review the plan','Sprawdź plan'),tr('Test the outcome','Sprawdź efekt'),tr('Start again','Od początku')].map((label,i)=><span hidden={i!==0}>{label} →</span>)}</button>
   </div>
  </div>
 </section>
@@ -129,9 +130,7 @@ document.addEventListener('astro:page-load',()=>{
  let state=0;
  button.onclick=()=>{
   state=(state+1)%button.querySelectorAll('span').length;
-  button.dataset.analytics=state?'flow_demo_step_'+state:'flow_demo_reset';
-  sim.dataset.state=String(state);
-  sim.querySelectorAll('.task b').forEach((el,i)=>{el.textContent=(Math.min(state,2)===i+1?button.dataset.closed:button.dataset.open)||'';});
+  button.dataset.analytics=state?'build_agent_plan_step_'+state:'build_agent_plan_reset';
   for(const group of [sim.querySelectorAll<HTMLElement>('.feedback p'),button.querySelectorAll('span')])group.forEach((v,i)=>v.hidden=i!==state);
  };
  const portrait=document.querySelector<HTMLElement>('[data-portrait]');
@@ -198,13 +197,9 @@ h2{font:680 clamp(2.35rem,4.35vw,4.1rem)/1.07 var(--font-display);letter-spacing
 .lab-layout>div>p:not(.eyebrow),.closing .container>p:not(.eyebrow){margin-block:1.35rem}
 .simulation{border-radius:24px;padding:clamp(19px,3vw,40px);background:var(--card);border:1px solid var(--border-strong);box-shadow:var(--shadow-lg)}
 .simhead{color:var(--accent-text);padding-bottom:1.2rem}
-.task{display:flex;align-items:center;gap:12px;padding:18px 0;border-block-start:1px solid var(--border);font-weight:600}
-.task small{color:var(--text-muted)}
-.task b{margin-left:auto;font-size:.8rem;background:var(--surface);padding:6px 11px;border-radius:30px}
-.simulation[data-state="1"] .task:nth-child(2) b{background:#802d1f;color:#ffede4}
-.simulation:is([data-state="2"],[data-state="3"],[data-state="4"]) .task:nth-child(3) b{background:#055635;color:white}
+.simulation h3{font-size:clamp(1.33rem,2.1vw,1.8rem);line-height:1.2;letter-spacing:-.03em}
 @media(prefers-reduced-motion:no-preference){.feedback p:not([hidden]){animation:ls-up .4s var(--ease-out) both}}
-.feedback{color:var(--text-muted);font-size:.96rem;min-height:6.5em;padding-top:12px}
+.feedback{color:var(--text-muted);font-size:.96rem;min-height:8.5em;padding:15px 0 20px}
 .feedback p:not([hidden]),.story[open]>div{animation:ls-up .5s var(--ease-out)}
 .simulation button{font-weight:650;width:100%;padding:14px;color:#190f08;background:linear-gradient(120deg,#ff9954,#ff762f);border-radius:30px}
 .simulation button:hover{box-shadow:0 0 30px var(--ring)}
@@ -228,6 +223,6 @@ summary span{font-size:1.75rem;margin-left:auto;transition:transform .35s}
 @media(max-width:1000px){.badge{padding:9px 12px;font-size:.9rem}.badge span{height:32px;width:32px}.badge small{font-size:.73rem}.pitch .cluster{gap:14px}.pitch .try{font-size:.88rem}.lab-layout{gap:4%}.offers{gap:10px}}
 @media(max-width:800px){.opening,.lab-layout,.offers,.story>div{grid-template-columns:1fr;gap:24px}.opening{padding-top:6.7rem}.pitch{text-align:center}.pitch p{margin-inline:auto}.identity,.pitch .cluster{justify-content:center}h1{font-size:clamp(3.1rem,12vw,5rem);margin-block:1rem}.portrait{width:min(90%,400px);margin-top:16px}.offer-top{margin-bottom:14px}.offer svg{width:95px}.offer p{margin-bottom:1.2rem}.pitch .cluster{margin-top:20px}.identity{font-size:.69rem}.code{left:-5%}.teach{right:-4%}.track{padding-block:14px}summary{display:grid;grid-template-columns:1fr auto;gap:8px}summary small{grid-column:1/-1}.story>div{gap:16px}.feedback{min-height:8em}.task{font-size:.95rem;gap:6px}}
 @media(min-width:801px) and (max-width:1200px){.teach{right:14%}}
-@media(max-width:400px){.badge span{display:none}.identity{gap:7px}.task small{display:none}.pitch .cluster{gap:10px}.pitch .try{font-size:.82rem}}
+@media(max-width:400px){.badge span{display:none}.identity{gap:7px}.pitch .cluster{gap:10px}.pitch .try{font-size:.82rem}}
 @media(prefers-reduced-motion:reduce){.track,.paths,.tracer,.badge,.lit{animation:none}}
 </style>

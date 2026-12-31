@@ -1,18 +1,21 @@
 ---
-title: "ServiceNow Service Portal: A Beginner's Guide"
-description: "What the Service Portal is and how to start building your own. A plain guide for people new to it."
+title: "How ServiceNow Service Portal works for a return request"
+description: "Follow a return kit request from the service catalog to My Requests. See what the employee can check and what the portal team needs to configure."
 pubDate: 2023-10-11
+updatedDate: 2026-12-31
 tags: ["servicenow"]
 heroImage: "/images/blog/servicenow-service-portal-introduction-for-beginner-hero-num-2.webp"
 ghostSlug: "servicenow-service-portal-introduction-for-beginner"
 draft: false
 ---
 
-In today's digital world, organizations are constantly looking for innovative ways to improve their service delivery and enhance the user experience. One such platform that has gained significant popularity is the ServiceNow Service Portal. Whether you are a beginner or have some experience with ServiceNow, this comprehensive guide will provide you with a solid foundation to kickstart your journey into the world of ServiceNow Service Portal.## Understanding the Basics of ServiceNow Service Portal
+Imagine you need to send a laptop back to IT. You order a return kit through your company’s ServiceNow Service Portal. The next morning you want to know whether the warehouse has shipped it. Where would you look?
 
-Before we dive into the specifics, let's start with a brief overview of what exactly is ServiceNow Service Portal. In simple terms, it is a user-friendly and intuitive interface that allows users to access various services offered by an organization. Service Portal serves as a centralized platform where users can easily request services, track the progress of their requests, and access relevant information and resources.
+## What is ServiceNow Service Portal?
 
-ServiceNow Service Portal is essentially a self-service portal that enables users to interact seamlessly with service providers. It eliminates the need for users to rely solely on IT personnel or support teams, empowering them to find answers and resolve issues on their own. The Service Portal brings together all the essential features and functionalities required to streamline service management and delivers an enhanced user experience.
+Service Portal is a self-service website where you can request help and track your requests. In this example, the service catalog has a **Return kit** item. You enter a shipping address and submit the form. To check progress, open **My Requests** and select the request you just submitted.
+
+Here’s a useful test if you’re building the portal. Open the request as the employee. Can you tell whether the kit has shipped, or do you just see “Open”? Your team decides what status to show. The [My Requests widget](https://www.servicenow.com/docs/r/platform-user-interface/service-portal/my-request-widget-portal.html) lets you find the request.
 
 ### Key Features of ServiceNow Service Portal
 

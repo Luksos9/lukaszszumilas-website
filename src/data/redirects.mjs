@@ -8,6 +8,9 @@
 export const ghostRedirects = {
   // Internal: the old consulting page is now the Services page.
   '/consulting/': '/services/',
+  '/courses/': '/teaching/',
+  '/page/2/': '/blog/',
+  '/author/lukasz/': '/about/',
   '/servicenow-api-a-restaurant-analogy/': '/blog/servicenow-api-a-restaurant-analogy/',
   '/servicenow-csdm-vs-cmdb-a-city-analogy/': '/blog/servicenow-csdm-vs-cmdb-a-city-analogy/',
   '/5-mistakes-i-did-as-developer-in-servicenow-avoid-them/': '/blog/5-mistakes-i-did-as-developer-in-servicenow-avoid-them/',
